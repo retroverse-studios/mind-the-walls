@@ -146,6 +146,23 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 
 **Open.** Whether 22 steps a second is the right speed for a person. Whether the chaser should come sooner or later.
 
+### 9. Nine rooms
+
+**Asked.** "Please continue." The next thing on the list was the small test of the open world: nine rooms, no story, and four questions from `docs/ideas.md`.
+
+**Came back.** A cartridge, in `nine-rooms/`. To have something to play, the model settled some things the notes leave open, for this test only:
+
+- *No gun.* A room is made to hold still by standing beside its robot. Whether the game has a gun is still open.
+- *The watchman is heard before he is seen*, and leaving the room is enough to lose him.
+- *One room is shut away in a cupboard* that only he can open, to test the idea that the thing you run from is the key.
+- *The words in it* are the model's: "This way out", "Thank you", and the names of the rooms.
+
+**Found by testing.** At the watchman's first speed, a script that planned ahead could never get round him. The cupboard could also be shut for good, by winning over the robot in it through the wall. Both are changed.
+
+**What went wrong.** Entering a room from the right put you straight back out, and off the edge of the building. The guest could slip over the corner of a wall. The walls took too long to draw in one frame when a room had four doors.
+
+**Open.** The four questions. Whether the six open rooms are too easy: the script does them all in a minute.
+
 ## Commits, for the making-of
 
 | Commit | Parts | What |

@@ -7,7 +7,7 @@ An idea for a pair of games for the **Atari 2600** that grow out of *Berzerk* (A
 
 **[The page](https://mind-the-walls.retroverse.studio/)** shows both, and **[the patcher](https://mind-the-walls.retroverse.studio/patcher.html)** adds our part to your own ROM, to play there or save.
 
-**Status, 2026-12-17:** the first day. The patch has three things working: rooms that stay where they are, a title screen with a menu, and a second player who is the chaser. The open world is ideas only.
+**Status, 2026-12-17:** the first day. The patch has three things working: rooms that stay where they are, a title screen with a menu, and a second player who is the chaser. The open world has a first test cartridge, [nine rooms](nine-rooms/README.md) and no story, to find out if the idea is any fun.
 
 ![On the original, going out and back gives another room. Patched, it gives the same one](docs/img/rooms-that-stay.png)
 
@@ -19,6 +19,7 @@ In the 2600 *Berzerk* every door leads to a room picked at random, and the one y
 | [`docs/input-merged-concept.md`](docs/input-merged-concept.md) | The concept Michael brought, and what was kept and questioned. **Gives away the story** |
 | [`docs/the-original.md`](docs/the-original.md) | What the 1982 cartridge does, who owns it, and what others have made from it |
 | [`patch/README.md`](patch/README.md) | The patch: how to build it, how it works, what has been checked, and what will not fit |
+| [`nine-rooms/README.md`](nine-rooms/README.md) | The first test of the open world: how to play it, and what to look for |
 | [`site/`](site/) | The web page and the patcher. `patch/page/` is what the patcher is built from |
 | [`JOURNAL.md`](JOURNAL.md) | What was asked, suggested, turned down and decided, session by session |
 | [`AI-USE.md`](AI-USE.md) | Which parts generative AI models made, and what Michael did |

@@ -1,6 +1,6 @@
 # Mind the Walls: the concept so far
 
-Written 2026-12-17. **Everything here is a proposal unless it is listed under "What Michael has said".** The open world has no code yet.
+Written 2026-12-17. **Everything here is a proposal unless it is listed under "What Michael has said".** The open world has a first test cartridge, in [`nine-rooms/`](../nine-rooms/README.md), and no story in it yet.
 
 **Spoilers.** This file gives away the story.
 
@@ -144,7 +144,7 @@ At least two of these can be opened in either order. Nothing has to be shot to f
 
 ## A first test cartridge
 
-*Twenty-Seven Fields* began with a small cartridge and no spec, and it taught more than the documents had. For this one, nine rooms and no story:
+*Twenty-Seven Fields* began with a small cartridge and no spec, and it taught more than the documents had. For this one, nine rooms and no story. It is in [`nine-rooms/`](../nine-rooms/README.md), and these are its questions:
 
 1. Is it interesting to stand still while the walls warm up?
 2. Is leading the watchman through a wall fun, or fiddly?
