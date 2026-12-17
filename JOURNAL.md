@@ -1,0 +1,76 @@
+# Journal
+
+What was asked, what came back, what was turned down and why, in the order it happened. Newest at the bottom. Michael's words are shortened and tidied; where they are in quotation marks, only spelling and slips are changed. "The model" is the generative AI model in the session. This is the raw material for a `MAKING-OF.md` later.
+
+The full record of each session is kept on Michael's machine in `journal-raw/`, which is not in git.
+
+**Spoilers.** It gives away the story.
+
+## 2026-12-17, session 1: whose walls are they?
+
+### Before the session
+
+Michael had the idea of treating *Berzerk* like *Combat* while the first *Twenty-Seven Fields* test cartridge was being made. A note was written then for another session to start from. It listed four odd rules of the game that could be taken as the truth about a place, and marked its own facts as unchecked.
+
+### 1. Names, a folder, and ideas for a world
+
+**Asked.** To read that note and start as *Twenty-Seven Fields* did: find some names, make a folder under git, keep a journal, push to GitHub. "Use the real ROM as the arcade version", brainstorm stories for the open world, and look in his book for open-world ideas, since it already mentions this one.
+
+**Checked first.**
+
+- *Atari owns it.* Bought from Stern in March 2023, and sold again since.
+- *Speech and diagonal shots are taken.* Atari's own *Enhanced Edition* for the 2600 has both.
+- *The size.* 4K, and full, as the note said.
+- *How rooms are made.* One of four wall plans, at random. The arcade game worked its rooms out from their place on a map. The 2600 version forgets.
+
+**What the book gave.** An arena opens with doors, a reason to win that lies outside the fight, and a rival with a life of its own. *Berzerk* has the doors. The book says so too, and calls it "an arena repeated". So the work is in the second one.
+
+**The idea that came from putting the two together.** The original forgets a room as soon as you leave it, and gives only points for clearing one. If the robots are who rebuild the rooms, then clearing a room makes it hold still. The fight buys you a place that will still be there.
+
+**Names.** *Hold Still* and *House Rules* were dropped, as other games have them. Offered: *Mind the Walls*, *First Guest*, *The Moving Rooms*.
+
+**Offered for the story.** The hosts, who are getting a room ready for a guest and have never met one. The night watchman, who is trying to walk you out. The last shift, which nobody told to stop.
+
+**Offered for the patch.** Rooms that stay put, a title and menu, or a second player as the chaser.
+
+### 2. All of it
+
+**Decided by Michael.**
+
+- The name is *Mind the Walls*.
+- All three stories in one. He brought a version that joins them: the robots are the staff, the walls give the orders, the watchman is the one who remembers, and at the end you can leave or sit down and take the shift. It is kept in full in `docs/input-merged-concept.md`.
+- All three parts of the patch, as options, with the second player joining when someone picks up the other joystick. He asked whether that is possible, or whether the rooms would need "a basic rewrite".
+
+**Came back.** `docs/ideas.md`, built on his version, and a test of the rooms.
+
+**Questioned by the model, for Michael to settle.**
+
+- His version has something sealed in the walls as well as a building waiting for a guest. The model thinks that is two secrets, and proposes one: the walls are what is awake, and the watchman was the last guest.
+- A third ending, where the staff are given somewhere to sit and everyone can leave.
+- *Twenty-Seven Fields* also ends by asking whether to stop the thing that keeps everyone going. The two need to stay apart.
+
+### 3. Are the rooms a rewrite?
+
+No. Nine bytes of the original change, and the rest is a small program in a second bank.
+
+**How it went.**
+
+1. The disassembly would not build with today's assembler, so the places to change were found by looking for their bytes in the ROM.
+2. The two bytes of memory the disassembly thought were unused are unused. A place on a map needs two: one across, one down.
+3. The first test walked out of a room and could not get back. The test was not at fault. The original shuts the door behind you, and both side doors if you came from the side. So rooms that stay are no use until the doors do too. Each door turned out to be one byte.
+4. The same ten walks, there and back: the original gave the same room 0 times, the patched game 10.
+
+**What went wrong.**
+
+- The first long test was written so that it could not see the fault it was looking for. It was corrected and run again, with the same result.
+- The first picture for the README said a room was gone when the original had, by luck, dealt the same walls again. Another example was used, and the labels now match the pictures.
+
+**What will not fit.** Rooms that stay cleared. The console has no memory left for it, and the usual extra memory would sit on top of the original's own program. That is left for the open world, whose main idea it is.
+
+**Open.** How it feels to play with the doors open. The questions at the end of `docs/ideas.md`. The title, the menu and the second player, which have been read about and not tried.
+
+## Commits, for the making-of
+
+| Commit | Parts | What |
+| --- | --- | --- |
+| the first one | 1 to 3 | The concept, the journal, the AI statement, and rooms that stay |

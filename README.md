@@ -1,0 +1,31 @@
+# Mind the Walls
+
+An idea for a pair of games for the **Atari 2600** that grow out of *Berzerk* (Atari, 1982): a maze of rooms, robots that shoot, walls that kill, and something smiling that comes for you if you stay too long.
+
+- **The arcade half** is a patch for your own *Berzerk* ROM.
+- **The open-world half** is a game of our own, with its own name, pictures, sounds and story.
+
+**Status, 2026-12-17:** the first day. The patch has one thing working, rooms that stay where they are. The open world is ideas only.
+
+![On the original, going out and back gives another room. Patched, it gives the same one](docs/img/rooms-that-stay.png)
+
+In the 2600 *Berzerk* every door leads to a room picked at random, and the one you left is gone. The patch gives each room a place on a map. The open world asks who has been moving the walls.
+
+| File | What |
+| --- | --- |
+| [`docs/ideas.md`](docs/ideas.md) | The open world so far: the rule, the story, the places, and what is open. **Gives away the story** |
+| [`docs/input-merged-concept.md`](docs/input-merged-concept.md) | The concept Michael brought, and what was kept and questioned. **Gives away the story** |
+| [`docs/the-original.md`](docs/the-original.md) | What the 1982 cartridge does, who owns it, and what others have made from it |
+| [`patch/README.md`](patch/README.md) | The patch: how to build it, how it works, what has been checked, and what will not fit |
+| [`JOURNAL.md`](JOURNAL.md) | What was asked, suggested, turned down and decided, session by session |
+| [`AI-USE.md`](AI-USE.md) | Which parts generative AI models made, and what Michael did |
+
+There is no *Berzerk* ROM here, and no patched one. Atari owns the game. This project is not connected with Atari.
+
+It follows [*Dot & Dash*](https://dot-and-dash.retroverse.studio/), which has an arcade game and an open-world game, and *Twenty-Seven Fields*, which does the same for *Combat*.
+
+## Who made this, and how
+
+I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who made *Berzerk*, took it apart and wrote down how it works are.
+
+The documents and code here were written by generative AI models under my direction. I brought the idea and I choose what the game is. [`AI-USE.md`](AI-USE.md) has the details.

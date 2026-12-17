@@ -1,0 +1,84 @@
+; Mind the Walls: rooms that stay put, for the player's own Berzerk cartridge.
+;
+; This bank is ours. The player's 4K program sits in the other one, with two
+; small changes that jump here. Nothing in this file is Atari's.
+;
+; The cartridge is 8K (F8): reading or writing $FFF8 brings this bank in, and
+; $FFF9 brings theirs back. The switch happens between two instructions, so a
+; program leaves one bank and carries on at the next address in the other.
+
+    processor 6502
+
+ACROSS  = $FA           ; two bytes no instruction in the original touches:
+DOWN    = $FB           ; where this room is on the map
+RANDOM  = $E3           ; the original's random number, two bytes
+ENTERED = $E2           ; the side the player comes in by: 0 top 1 bottom 2 left 3 right
+LIVES   = $DA
+THEIRS  = $FFF9
+
+    org $F000,$FF
+
+; A room's number comes from its place on the map, so the same place always
+; gives the same walls and the same robots.
+NewRoom
+    ldx ENTERED
+    lda ACROSS
+    clc
+    adc StepAcross,x
+    sta ACROSS
+    tay
+    lda DOWN
+    clc
+    adc StepDown,x
+    sta DOWN
+    clc
+    adc Mix,y
+    tay
+    lda Mix,y
+    sta RANDOM
+    tay
+    lda Mix,y
+    ora #1              ; the original's random number must not be all zeros
+    sta RANDOM+1
+    lda Mix,y
+    lsr
+    lsr
+    lsr
+    and #3              ; which of the four wall plans
+    jmp RoomDone
+
+; Dying also brings a new room, and the original treats it as walking out to
+; the right. Step one to the left first, so that you wake in the same room.
+Died
+    dec LIVES
+    dec ACROSS
+    jmp DiedDone
+
+;                 came in by  top bottom left right
+StepAcross  .byte              0,  0,  1,  -1
+StepDown    .byte              1, -1,  0,   0
+
+    align 256
+Mix
+    include "mix.inc"
+
+    org $F2D8           ; from the change at $F2D5
+    jmp Died
+
+    org $F85C
+DiedDone
+    sta THEIRS          ; carries on at $F85F, where the original changes rooms
+
+    org $F8F2           ; from the change at $F8EF
+    jmp NewRoom
+    nop
+RoomDone
+    sta THEIRS          ; carries on at $F8F9, which stores the wall plan
+
+    org $F9AC           ; power on
+PowerOn
+    sta THEIRS          ; carries on at $F9AF, the original's own start
+
+    org $FFFC
+    .word PowerOn
+    .word PowerOn
