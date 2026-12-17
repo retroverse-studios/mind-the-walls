@@ -167,7 +167,7 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 
 **Asked.** Is it obvious that the open world is inspired by *Berzerk*, and should we say so? And was *Berzerk* the first open-world game?
 
-**Came back.** It was not obvious, so the page, the 2600 site card and the nine-room README now say "inspired by". They do not say "extends", because the open world uses nothing from the 1982 game. *Berzerk* was not the first open world. The 9,999 is the number of buildings in our patch. The arcade game has 65,536 rooms, and a room keeps its walls when you go back.
+**Came back.** It was not obvious, so the page, the 2600 site card and the nine-room README now say "inspired by". They do not say "extends", because the open world uses nothing from the 1982 game. *Berzerk* was not the first open world. The 9,999 is the number of buildings in our patch. The arcade game has 65,536 rooms, and a room keeps its walls when you go back. The landing page now says so, and credits Alan McNeil: the patch brings back something the arcade game had.
 
 ## Commits, for the making-of
 
