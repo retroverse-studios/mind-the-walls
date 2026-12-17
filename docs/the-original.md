@@ -25,8 +25,21 @@ On one ROM (4K, MD5 `136f75c4dd02c29283752b7e5799f978`), in an emulator with no 
 - **The arcade game** (Alan McNeil, Stern, 1980) makes its rooms from their position on a map ([Wikipedia](https://en.wikipedia.org/wiki/Berzerk_(video_game))). The 2600 version does not. The patch brings the idea back with rooms of its own choosing; it does not copy the arcade game's map.
 - **Who owns it.** Atari bought *Berzerk* and *Frenzy* from Stern in March 2023 ([Atari](https://atari.com/blogs/newsroom/atari-announces-acquisition-of-berzerk-and-frenzy-ip)), and has since sold new versions. So there is no ROM here, and not their name on ours.
 
-## What others have done, so as not to repeat it
+## What others have done
 
-- ***Berzerk: Voice Enhanced*** by Mike Mika (2002) added the arcade game's speech.
-- ***Berzerk Enhanced Edition***, [sold by Atari](https://atari.com/products/berzerk-enhanced-edition) for the 2600, has robot voices, diagonal shots and new graphics. Dennis Debro is named in forum posts as having worked on it; his page could not be read to confirm that.
-- There are dozens of fan versions with new pictures, and at least one AtariAge thread about new mazes. The threads could not be opened from here. **Read them before publishing anything**, above all for rooms that stay put or two players at once.
+**Speech.** *Berzerk: Voice Enhanced* (2002), by Mike Mika, added the arcade game's voices. They are recordings played through the console's own sound chip, with no AtariVox: the program changes the volume about fifty times in every frame, and the screen is blank while it does it. That was seen by running the 2002 version. Atari's newer edition is [described as working the same way](https://en.wikipedia.org/wiki/Berzerk_(video_game)); that one has not been run here.
+
+**Diagonal shots.** *Berzerk Diagonal Firing* (2006), by Dennis Debro and John Payson, let the robots shoot diagonally, as they do in the arcade.
+
+**Both, sold by Atari.** The [*Berzerk Enhanced Edition*](https://atari.com/products/berzerk-enhanced-edition) for the 2600 has robot voices, diagonal shots and new graphics.
+
+**What that means here.** The voices are recordings from the arcade game, so they stay out of both halves. Diagonal shots are an idea, and the 1982 cartridge already holds unused values for them, as Dennis Debro's notes point out. They may become an option in the patch, off unless chosen, in code of our own and with credit to him and John Payson. The source of his diagonal version is public, but the copy read here states no licence, so nothing is copied from it.
+
+**Rooms that stay put.** Not found so far. `patch/tools/walk.mjs` was run on a collection of *Berzerk* hacks made up to 2008:
+
+| | Hacks |
+| --- | --- |
+| Ran the test. None gave the same room on the way back | 34 |
+| Could not be tested this way, because they work differently inside | 10 |
+
+That does not cover anything made since 2008, and most of the AtariAge threads about *Berzerk* could not be opened from here. If you know of one, please [say so](https://github.com/retroverse-studios/mind-the-walls/issues) and it will be credited here.

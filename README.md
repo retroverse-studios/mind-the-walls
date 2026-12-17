@@ -24,6 +24,14 @@ There is no *Berzerk* ROM here, and no patched one. Atari owns the game. This pr
 
 It follows [*Dot & Dash*](https://dot-and-dash.retroverse.studio/), which has an arcade game and an open-world game, and *Twenty-Seven Fields*, which does the same for *Combat*.
 
+## Others who have worked on *Berzerk*
+
+Mike Mika gave the 2600 game its voices in 2002, and Dennis Debro and John Payson gave its robots diagonal shots in 2006. Atari now sells a [*Berzerk Enhanced Edition*](https://atari.com/products/berzerk-enhanced-edition) with both. If you want those today, that is the cartridge to buy. This patch changes the rooms instead. Diagonal shots may come later as an option, in our own code. The voices are the arcade game's own recordings, so they stay out.
+
+The open-world game is planned to speak too, with voices recorded for it and lines of its own. Its robots have been waiting a long time to say something, and it is not "Intruder alert".
+
+I looked for an earlier version with rooms that stay put and did not find one. If you made one, or know who did, please [tell me](https://github.com/retroverse-studios/mind-the-walls/issues) and I will credit it here. [`docs/the-original.md`](docs/the-original.md) says what was checked.
+
 ## Who made this, and how
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who made *Berzerk*, took it apart and wrote down how it works are.

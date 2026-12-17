@@ -62,6 +62,7 @@ The plan is for rooms, a title with a menu, and a second player, each a choice. 
 | **Rooms that stay** | Done, as a test | |
 | **Title and menu** | Yes | Our bank has more than 3K free. *Berzerk*'s twelve games are three choices: do robots shoot, is the chaser away, shootable or unstoppable, and how often you earn a life |
 | **Second player as the chaser** | Yes, with two limits | The chaser is moved by a few bytes, which the other joystick could change instead. Touch that joystick and it is yours, as in the *Combat* patch. The limits: he only arrives after some seconds in a room, so the second player waits, and games 1, 4, 7 and 12 have no chaser |
+| **Diagonal shots** | Not looked at closely | The original holds unused values for them, and others have made it work. It would be our own code, off unless chosen |
 | **A map** | Partly | It could show the rooms around you, since they can be worked out. It could not show where you have been |
 
 ## What will not fit

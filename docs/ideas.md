@@ -10,6 +10,7 @@ Written 2026-12-17. **Everything here is a proposal unless it is listed under "W
 - The name is *Mind the Walls*.
 - The story joins three: robots who are hosts, a night watchman, and a shift nobody ended. His version is in [`input-merged-concept.md`](input-merged-concept.md).
 - You can leave, or sit down, take the shift, and let the robots stop.
+- The open world has its own recorded voices, so that nothing of the arcade game's is used.
 - The patch should have all three of the things suggested, if that is possible: rooms that stay put, a title and menu, and a second player who joins by picking up the other joystick.
 
 ## The premise
@@ -128,6 +129,8 @@ At least two of these can be opened in either order. Nothing has to be shot to f
 - **The room rule is already running**, in the patch. It turns a place on the map into a room with one table and a sum. Add one more number, the count of times a room has been rebuilt, and the same sum gives rooms that change. Stop the count and the room holds still.
 - **Memory.** A room needs two bits: changing, emptied, helped, or found. Sixty-four rooms is 16 bytes.
 - **Size.** 32K with 128 bytes of extra memory (F4SC) would run on every flash cartridge and was sold in Atari's time. No ARM chip.
+
+- **Voices.** Our own lines, recorded for this game, and none of the arcade game's. The 2002 voice hack shows the console can play recordings through its own sound chip, with the picture off while it does. So a voice belongs where the screen can go dark: between rooms, or when the watchman walks you out. A polite "Mind the walls" is the obvious first one. Recordings take a lot of space, so a few short lines, and the size above may have to grow.
 
 ## A first test cartridge
 

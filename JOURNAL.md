@@ -69,8 +69,23 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 
 **Open.** How it feels to play with the doors open. The questions at the end of `docs/ideas.md`. The title, the menu and the second player, which have been read about and not tried.
 
+### 4. Who got there first?
+
+**Asked.** How the enhanced version speaks, and whether it needs an AtariVox. Michael had searched for earlier hacks like ours and not found any. He suggested a note asking people to say if they know of one, so it can be credited, and a line on why speech and diagonal shots are left out.
+
+**Came back.** It uses recordings through the console's own sound chip, with the screen blank. The walking test was run on the *Berzerk* hacks in his own collection: 34 forget their rooms as the original does, and 10 could not be tested. Wording for the README was drafted.
+
+**Suggested by the model.** Leave out "unless we get permission", and point people to Atari's cartridge instead.
+
+**Asked.** Why the voices and diagonal shots from hacks made before Atari's purchase could not be used, with credit. Weren't they open source?
+
+**Came back.** The model had been firmer than the facts. No licence was found for either, and the purchase makes no difference, since somebody owned the game before. But the two are not alike. The voices are the arcade game's recordings. Diagonal shots are an idea, and can be done in our own code.
+
+**Decided by Michael.** Diagonal shots may come later as an option. The arcade voices stay out. The open world gets voices recorded for it, with a hint of that in the README.
+
 ## Commits, for the making-of
 
 | Commit | Parts | What |
 | --- | --- | --- |
-| the first one | 1 to 3 | The concept, the journal, the AI statement, and rooms that stay |
+| `dbafcad` | 1 to 3 | The concept, the journal, the AI statement, and rooms that stay |
+| the next one | 4 | Credits for earlier versions, and voices of our own |
