@@ -6,14 +6,16 @@
   const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
   const crc32 = (a) => { let c = ~0; for (const v of a) { c ^= v; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; };
 
-  // the places changed: where, what must be there, what goes in, and whether it is one of the doors
+  // the places changed: where, what must be there, what goes in, and which choice it belongs to
   const OURS = [0x8d, 0xf8, 0xff];
   const CHANGES = [
     [0xf8ef, [0xa5, 0xe4, 0x29, 0x03], OURS],
     [0xf2d5, [0xc6, 0xda, 0x4c], OURS],
-    [0xf8d4, [0x20, 0x86], [0x00], true],
-    [0xf837, [0xff, 0x85], [0x07], true],
-    [0xf135, [0xff, 0x85], [0x07], true],
+    [0xf8d4, [0x20, 0x86], [0x00], 'open'],
+    [0xf837, [0xff, 0x85], [0x07], 'open'],
+    [0xf135, [0xff, 0x85], [0x07], 'open'],
+    [0xf000, [0x4c, 0xac, 0xf9], OURS, 'title'],
+    [0xf209, [0x85, 0x19, 0x85], OURS, 'title'],
   ];
 
   // what a file is: { rom, known } or { error }
@@ -43,14 +45,38 @@
     }));
   }
 
-  // want: { building, open }
+  // the word as blocks: five rows, forty wide. Null if it does not fit
+  function blocks(word, font) {
+    const w = word.toUpperCase().split('');
+    if (!w.length || w.length > 6 || !w.every((c) => font[c])) return null;
+    const rows = [0, 1, 2, 3, 4].map((r) => w.map((c) => font[c][r]).join('.'));
+    if (rows[0].length > 40) return null;
+    const left = Math.floor((40 - rows[0].length) / 2);
+    return rows.map((r) => ('.'.repeat(left) + r).padEnd(40, '.'));
+  }
+  // and as the console's six columns, bottom row first
+  function columns(rows) {
+    const up = [...rows].reverse(), out = [];
+    for (const half of [0, 20]) {
+      const pack = (from, n, bit) => up.map((r) => Array.from({ length: n }, (_, i) => (r[half + from + i] === '#') << bit(i)).reduce((a, b) => a | b, 0));
+      out.push(pack(0, 4, (i) => 4 + i), pack(4, 8, (i) => 7 - i), pack(12, 8, (i) => i));
+    }
+    return out;
+  }
+
+  // want: { building, open, title, word, ramp }. The ramp is ten colours, from the bottom of the word up
   function build(rom, want, part) {
     const ours = bytes(part.code), theirs = rom.slice();
     ours.set(mix(want.building), part.sym.Mix - 0xf000);
-    for (const [at, , now, door] of CHANGES) if (!door || want.open) theirs.set(now, at - 0xf000);
+    for (const [at, , now, choice] of CHANGES) if (!choice || want[choice]) theirs.set(now, at - 0xf000);
+    if (want.title) {
+      const pic = blocks(want.word, part.font); if (!pic) throw new Error('That word does not fit the title.');
+      columns(pic).forEach((col, i) => ours.set(col.flatMap((v) => Array(8).fill(v)), part.sym[['PF0L', 'PF1L', 'PF2L', 'PF0R', 'PF1R', 'PF2R'][i]] - 0xf000));
+      ours.set(want.ramp.flatMap((v) => Array(4).fill(v)), part.sym.NameCol - 0xf000);
+    } else for (const v of [0, 2]) ours.set([part.sym.PowerOn & 255, part.sym.PowerOn >> 8], part.sym.Vectors - 0xf000 + v);
     const out = new Uint8Array(8192); out.set(ours); out.set(theirs, 4096);
     return out;
   }
 
-  root.Patcher = { read, build, mix, plan, plans, bytes, crc32 };
+  root.Patcher = { read, build, blocks, mix, plan, plans, bytes, crc32 };
 })(typeof window === 'undefined' ? globalThis : window);

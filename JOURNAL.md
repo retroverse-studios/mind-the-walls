@@ -108,6 +108,26 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 
 **Open.** How the rooms feel to play. The title, the menu and the second player come after that.
 
+### 7. A title
+
+**Asked.** A title page for the patched game, as *Combat* has, where the word is TANKS in case the real name was too much. A gradient or solid colours to choose from. The main character animated under the title, followed by some of the robots, or following them.
+
+**Came back.** The word is ROBOTS unless you change it. In a corridor of live walls, three robots chase a runner out to the right. Then he turns and chases them back, and shoots two. The runner and robots are new drawings, not the 1982 ones. Seven colour schemes, each as a gradient or solid, or no title at all.
+
+**Added by the model.** A menu, since a title has to start something. Left and right choose one of the twelve games, and words say what it is. SELECT during a game comes back to the title.
+
+**What went wrong.**
+
+- The right half of the word came out backwards, because a setting for the corridor was still on.
+- Starting a game made one frame far too long, enough to make a television jump. The title was tidying up for longer than the original allows there.
+- A check found nine bytes in a row the same as the original's. They were the usual way any 2600 game draws six columns of letters. The order was changed, so that none of the original is in our part.
+
+**Asked, while it was being made.** A box of other patch ideas, with why each is in or out, close to the button that makes the game. The credits at the foot of the page were too far from it.
+
+**Came back.** "Other ideas for this patch", under the television and beside the Play button: a second player, diagonal shots, a map, robot voices, and rooms that stay empty. Each has a word for where it stands, the reason, and who did it first.
+
+**Open.** Whether ROBOTS is the right word.
+
 ## Commits, for the making-of
 
 | Commit | Parts | What |
@@ -115,3 +135,4 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 | `dbafcad` | 1 to 3 | The concept, the journal, the AI statement, and rooms that stay |
 | `64023ce` | 4 | Credits for earlier versions, and voices of our own |
 | `acdf1cd` | 5 and 6 | Three endings, the web page and the patcher |
+| the next one | 7 | The title screen and menu |

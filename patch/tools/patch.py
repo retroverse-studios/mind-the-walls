@@ -1,13 +1,13 @@
 """Join the player's own 4K ROM and our 4K into an 8K (F8) cartridge.
 
-  python3 patch.py THEIR.a26 rooms.bin OUT.bin [shut]
+  python3 patch.py THEIR.a26 rooms.bin OUT.bin [shut] [notitle]
 
-It changes five places in the original, nine bytes in all, and stops if any of
-them is not what it expects. With `shut`, the doors behind you close as they
-always did, and only two places change.
+It changes seven places in the original, fifteen bytes in all, and stops if any
+of them is not what it expects. With `shut`, the doors behind you close as they
+always did. With `notitle`, the game opens as it always did.
 """
 import sys
-rom = bytearray(open(sys.argv[1], 'rb').read()); ours = open(sys.argv[2], 'rb').read()
+rom = bytearray(open(sys.argv[1], 'rb').read()); ours = bytearray(open(sys.argv[2], 'rb').read())
 if len(rom) != 4096 or len(ours) != 4096: sys.exit('Both parts must be 4K.')
 TO_OURS = bytes([0x8D, 0xF8, 0xFF])             # store to $FFF8: our bank from the next instruction
 def change(at, old, new):
@@ -21,5 +21,10 @@ if 'shut' not in sys.argv[4:]:
     change(0xF8D4, '20 86', b'\x00')                # leave the sides open
     change(0xF837, 'ff 85', b'\x07')                # the top
     change(0xF135, 'ff 85', b'\x07')                # the bottom
-open(sys.argv[3], 'wb').write(ours + bytes(rom))
+if 'notitle' in sys.argv[4:]:
+    ours[0xFFC:0x1000] = bytes([0xAC, 0xF9]*2)      # start at PowerOn, which goes straight to the original
+else:
+    change(0xF000, '4c ac f9', TO_OURS)             # where the console starts, if it starts in their bank
+    change(0xF209, '85 19 85', TO_OURS)             # where SELECT is seen: back to the title
+open(sys.argv[3], 'wb').write(bytes(ours + rom))
 print('Made', sys.argv[3])

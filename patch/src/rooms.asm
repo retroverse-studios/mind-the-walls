@@ -1,7 +1,7 @@
 ; Mind the Walls: rooms that stay put, for the player's own Berzerk cartridge.
 ;
-; This bank is ours. The player's 4K program sits in the other one, with two
-; small changes that jump here. Nothing in this file is Atari's.
+; This bank is ours. The player's 4K program sits in the other one, with a few
+; small changes that jump here. The title screen is in title.asm. Nothing in this file is Atari's.
 ;
 ; The cartridge is 8K (F8): reading or writing $FFF8 brings this bank in, and
 ; $FFF9 brings theirs back. The switch happens between two instructions, so a
@@ -17,6 +17,8 @@ LIVES   = $DA
 THEIRS  = $FFF9
 
     org $F000,$FF
+    .byte $FF,$FF,$FF
+    jmp Fresh           ; $F003: from the change at $F000, if the console starts in their bank
 
 ; A room's number comes from its place on the map, so the same place always
 ; gives the same walls and the same robots.
@@ -62,8 +64,17 @@ StepDown    .byte              1, -1,  0,   0
 Mix
     include "mix.inc"
 
+    org $F20C           ; from the change at $F209: SELECT was pressed
+    jmp FromGame
+
     org $F2D8           ; from the change at $F2D5
     jmp Died
+
+    include "title.asm"
+    IF * > $F85C
+    ERR
+    ENDIF
+    echo "Title: ", [$F85C - *]d, "bytes free after the program"
 
     org $F85C
 DiedDone
@@ -75,10 +86,22 @@ DiedDone
 RoomDone
     sta THEIRS          ; carries on at $F8F9, which stores the wall plan
 
-    org $F9AC           ; power on
+    org $F9AC           ; power on, with no title
 PowerOn
     sta THEIRS          ; carries on at $F9AF, the original's own start
 
+    org $F9B1           ; the title is done
+ToGame
+    sta THEIRS          ; carries on at $F9B4, where RESET clears the memory
+
+    include "title.inc"
+    IF * > $FFF8
+    ERR
+    ENDIF
+    echo "Title: ", [$FFF8 - *]d, "bytes free after the pictures"
+
+; The patcher points these at PowerOn instead if no title is wanted.
     org $FFFC
-    .word PowerOn
-    .word PowerOn
+Vectors
+    .word Fresh
+    .word Fresh

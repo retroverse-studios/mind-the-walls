@@ -4,17 +4,23 @@
 #   make run    play it in Stella
 #   make page   the web page that patches and plays a visitor's own ROM
 #   make test   walk the map with no window, on the original and on the patched one,
-#               play two minutes of each of the twelve games, and test the page
-#               (takes about two and a half minutes)
+#               play two minutes of each of the twelve games, and test the title and the page
+#               (takes about ten minutes)
 #
 # Options:  BUILDING=1 to 9999   each number is another map
 #           DOORS=shut           the door behind you closes, as in the original
+#           WORD=ROBOTS          the word on the title, up to six letters, or WORD=none for no title
+#           LOOK=Sunset          its colours: a name from tools/looks.json
+#           HOW=blend            or HOW=solid for one colour
 #
 # After changing one, use make -B.
 
 ROM = rom/berzerk.a26
 BUILDING = 22
 DOORS = open
+WORD = ROBOTS
+LOOK = Sunset
+HOW = blend
 
 all: build/rooms-8k.bin
 
@@ -22,9 +28,13 @@ build/mix.inc: tools/mix.py Makefile
 	mkdir -p build
 	python3 tools/mix.py $(BUILDING) $@
 
-build/rooms-8k.bin: $(ROM) src/rooms.asm build/mix.inc tools/patch.py
-	dasm src/rooms.asm -Ibuild -f3 -obuild/rooms.bin -lbuild/rooms.lst -sbuild/rooms.sym
-	python3 tools/patch.py $(ROM) build/rooms.bin $@ $(DOORS)
+build/title.inc: tools/title.py tools/looks.json Makefile
+	mkdir -p build
+	python3 -B tools/title.py $(if $(filter none,$(WORD)),ROBOTS,$(WORD)) $(LOOK) $(HOW) $@
+
+build/rooms-8k.bin: $(ROM) src/rooms.asm src/title.asm build/mix.inc build/title.inc tools/patch.py
+	dasm src/rooms.asm -Ibuild -Isrc -f3 -obuild/rooms.bin -lbuild/rooms.lst -sbuild/rooms.sym
+	python3 tools/patch.py $(ROM) build/rooms.bin $@ $(DOORS) $(if $(filter none,$(WORD)),notitle)
 
 page/node_modules:
 	cd page && npm ci
@@ -38,6 +48,7 @@ run: build/rooms-8k.bin
 test: page
 	node tools/walk.mjs $(ROM)
 	node tools/walk.mjs build/rooms-8k.bin
+	node tools/test-title.mjs build/rooms-8k.bin $(ROM)
 	node tools/test-page.mjs
 	node tools/soak.mjs build/rooms-8k.bin
 

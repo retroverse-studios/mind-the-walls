@@ -91,9 +91,9 @@ footer a{color:var(--brass)}footer p{margin:0 0 8px}
   <p><em>Berzerk</em> came to the Atari 2600 in 1982. Every door leads to another room of robots, and there is always another door. We start there and build outwards, as we did with <a href="https://dot-and-dash.retroverse.studio/"><em>Dot &amp; Dash</em></a>, which has an arcade game and an open-world one.</p>
   <div class="two">
     <article class="card">
-      <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/room.png"><img src="assets/arcade.gif" width="640" height="424" alt="The patched game: a player shoots some robots, walks out of the top of a room into another, then comes back down to find the same walls"></picture>
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/title.png"><img src="assets/arcade.gif" width="640" height="424" alt="The patched game: a title screen where robots chase a runner, then a player shoots some robots, walks out of the top of a room into another, then comes back down to find the same walls"></picture>
       <div><p class="state">Early test, plays now</p><h3>The arcade game</h3>
-      <p>The original <em>Berzerk</em>, with rooms that stay where they are. You bring your own copy, and our page adds the rest. The player in the picture is one of our test scripts.</p>
+      <p>The original <em>Berzerk</em>, with rooms that stay where they are and a title screen. You bring your own copy, and our page adds the rest. The player in the picture is one of our test scripts.</p>
       <a class="btn" href="#arcade">What it changes</a></div>
     </article>
     <article class="card">
@@ -109,7 +109,8 @@ footer a{color:var(--brass)}footer p{margin:0 0 8px}
   <h2>The arcade game: go back, and it is still there</h2>
   <p>The 1982 cartridge has four sets of walls and picks one at random at every door. It shuts the door behind you, too. The patch gives every room a place on a map, 256 rooms across and 256 down. Turn round, and you find the room you left.</p>
   <figure><img src="assets/rooms-that-stay.png" width="1016" height="518" alt="Two rows of three pictures. Above, the original: a room, the next room, and a different room on the way back. Below, the patched game: a room, the next room, and the first one again."><figcaption>Out to the right and back again, on the original and on the patched one.</figcaption></figure>
-  <p style="margin-top:18px">Nine bytes of the original change. A title, a menu, and a second player who takes over the thing that chases you are planned.</p>
+  <p style="margin-top:18px">It also gets a title screen, where three robots chase a runner until he turns round, and a menu that says what each of the twelve games is. You choose the word and its colours, or leave the title out.</p>
+  <p>Fifteen bytes of the original change, and the rest is a second 4K of our own. A second player, who takes over the thing that chases you, is planned.</p>
 </div></section>
 
 <section id="patch"><div class="in aside">
@@ -118,6 +119,7 @@ footer a{color:var(--brass)}footer p{margin:0 0 8px}
     <ol class="steps">
       <li>Open the patcher, or download it. It is one web page, and it works with the internet off.</li>
       <li>Give it your own <em>Berzerk</em> ROM, the 1982 American 4K file.</li>
+      <li>Choose the title: its word, and a gradient or one colour.</li>
       <li>Choose a building. There are 9,999, and the page draws you a map of each.</li>
       <li>Play it there, or save it for Stella or a Harmony cartridge.</li>
     </ol>
@@ -128,6 +130,10 @@ footer a{color:var(--brass)}footer p{margin:0 0 8px}
     <p><em>Berzerk</em> belongs to Atari. A patched copy is still a copy, so we don't share one, on this page or as a download.</p>
     <p>The patcher holds only the part we made. Your file stays on your computer.</p>
   </div>
+</div>
+<div class="in" style="margin-top:34px"><h3>What else could it have?</h3>
+  <p>Mike Mika gave the 2600 game its voices in 2002, and Dennis Debro and John Payson gave its robots diagonal shots in 2006. Atari now sells a <a href="https://atari.com/products/berzerk-enhanced-edition"><em>Berzerk Enhanced Edition</em></a> with both. The voices are the arcade game's own recordings, so we leave them out. Diagonal shots may come later, in our own code.</p>
+  <p>We looked for an earlier version with rooms that stay put and did not find one. If you made one, or know who did, please <a href="https://github.com/retroverse-studios/mind-the-walls/issues">tell us</a> and we will credit it here.</p>
 </div></section>
 
 <div class="world" id="world"><div class="in aside">
@@ -153,7 +159,6 @@ footer a{color:var(--brass)}footer p{margin:0 0 8px}
   <h2>How it is made</h2>
   <p>Mind the Walls is made with the help of generative AI models, under the direction of Michael Borck. The models wrote the design documents, the 6507 assembly, the tools, the tests and this page, and drew the pictures as code. Michael chose what the game is, and checks the work by playing it. He does not review the code line by line; automated checks do that job. <a href="https://github.com/retroverse-studios/mind-the-walls/blob/main/AI-USE.md">AI-USE.md</a> says which parts the models made and how the work is checked. <a href="https://github.com/retroverse-studios/mind-the-walls/blob/main/JOURNAL.md">The journal</a> records what was asked, turned down and decided. It gives away the story.</p>
   <p>Alan McNeil made <em>Berzerk</em> for the arcade at Stern, and Dan Hitchens made the Atari 2600 one. Dennis Debro took that apart and wrote down how it works, and the patch could not have been made without that work. The patcher's emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
-  <p>Mike Mika gave the 2600 game its voices in 2002, and Dennis Debro and John Payson gave its robots diagonal shots in 2006. Atari now sells a <a href="https://atari.com/products/berzerk-enhanced-edition"><em>Berzerk Enhanced Edition</em></a> with both. We looked for an earlier version with rooms that stay put and did not find one. If you made one, or know who did, please <a href="https://github.com/retroverse-studios/mind-the-walls/issues">tell us</a> and we will credit it here.</p>
 </div></section>
 </main>
 

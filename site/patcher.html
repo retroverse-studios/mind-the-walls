@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rooms that stay: the Mind the Walls patcher</title>
-<meta name="description" content="Give the rooms in your own copy of Berzerk for the Atari 2600 a place on a map, see the map, then play it here or save it.">
+<meta name="description" content="Give your own copy of Berzerk for the Atari 2600 a title screen and rooms that stay where they are, see the map, then play it here or save it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232a0711' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23545cd6' d='M1 1h5v2H3v10h10V3h-3V1h5v14H1z'/%3E%3Cpath fill='%23ffd977' d='M7 6h2v4H7z'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;--ink:#34101a;--paper:#fff4f3;--wine:#6b1426;--deep:#3c0a16;--brass:#f0bd55;--live:#545cd6;--line:#e0bcbc;--soft:#75505a}
@@ -18,6 +18,11 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:80
 .lede{max-width:62ch;margin:0 0 clamp(20px,3vw,34px);font-size:18px;color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
 .set{background:linear-gradient(#5d3a22,#3c2312);border-radius:22px;padding:18px 18px 14px;box-shadow:inset 0 2px 0 #8a5b39,0 14px 0 -4px #24050d66}
+@media(min-width:861px){.two{grid-template-rows:auto 1fr}.set{grid-column:1}.ideas{grid-column:1}main.panel{grid-column:2;grid-row:1/3}}
+.ideas h2{font-size:22px;line-height:1.15;margin:0 0 4px;color:var(--brass)}.ideas a{color:var(--brass)}.ideas>p{margin:10px 0 0}
+.ideas dl{margin:0}.ideas dl div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 14px;padding:10px 0;border-top:1px solid #94384c}
+.ideas dt{grid-column:2;font-weight:700;color:#fff}.ideas dd{margin:0;grid-column:2;font-size:15px;line-height:1.45}
+.ideas .how{grid-column:1;grid-row:1/3;font-size:15px;font-weight:700;color:var(--brass)}
 .tube{position:relative;aspect-ratio:4/3;background:#000;border-radius:26px/22px;overflow:hidden;border:10px solid #17100c;outline:0}
 .tube:focus-visible{border-color:var(--brass)}
 .tube canvas{position:absolute;inset:0;width:100%!important;height:100%!important;image-rendering:pixelated}
@@ -41,8 +46,13 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;font-weight:700;mar
 .seg span{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:9px;text-align:center;font-weight:700;line-height:1.2}
 .seg small{font-weight:400;font-size:13px;color:var(--soft)}
 .seg input:checked+span{border-color:var(--wine);background:#ffe0d2}.seg input:focus-visible+span{outline:3px solid var(--live);outline-offset:2px}
+.word{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sw label{cursor:pointer}.sw input{position:absolute;opacity:0}
+.sw i{display:block;width:44px;height:44px;border-radius:9px;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--line)}
+.sw input:checked+i{box-shadow:0 0 0 3px var(--wine)}.sw input:focus-visible+i{outline:3px solid var(--live);outline-offset:4px}
 .num{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input[type=number]{width:7.5em;min-height:44px;font-family:inherit;font-size:18px;font-weight:700;line-height:1;padding:0 12px;border:2px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+input[type=text]{width:100%;letter-spacing:.08em;text-transform:uppercase}input[type=number]{width:7.5em}
+input[type=number],input[type=text]{min-height:44px;font-family:inherit;font-size:18px;font-weight:700;line-height:1;padding:0 12px;border:2px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
 .hint{margin:6px 0 0;font-size:14px;color:var(--soft)}
 .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.do button{flex:1 1 150px}
 #msg{margin:10px 0 0;min-height:1.6em;color:var(--soft)}.bad{color:#a3160b!important;font-weight:700}
@@ -59,27 +69,49 @@ table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1
 <body>
 <header class="band top"><div class="in">
 <h1>Rooms that stay</h1>
-<p class="lede">In the Atari 2600's <i>Berzerk</i>, the room you leave is gone for good. Give this page your own copy and every room gets a place on a map: go back, and it is still there. Play it here, or save it for Stella or a Harmony cartridge.</p>
+<p class="lede">In the Atari 2600's <i>Berzerk</i>, the room you leave is gone for good. Give this page your own copy and every room gets a place on a map: go back, and it is still there. It gets a title screen too. Play it here, or save it for Stella or a Harmony cartridge.</p>
 <div class="two">
 <div class="set">
-<div class="tube" id="tube" tabindex="0" aria-label="The television. While a game is on, it takes the arrow keys and Space."><canvas id="preview" width="640" height="424" role="img" aria-label="A drawing of the first room"></canvas><canvas id="tv" hidden></canvas></div>
+<div class="tube" id="tube" tabindex="0" aria-label="The television. While a game is on, it takes the arrow keys and Space."><canvas id="preview" width="640" height="424" role="img" aria-label="A drawing of how the cartridge will open"></canvas><canvas id="tv" hidden></canvas></div>
 <div class="knobs"><p id="tvnote"></p>
 <button id="kselect" hidden>SELECT</button><button id="kreset" hidden>RESET</button><button id="ksound" hidden>Sound on</button><button id="koff" hidden>Switch off</button></div>
 </div>
 <main class="panel">
 <h2>1. Your cartridge file</h2>
 <div class="drop" id="drop"><p id="which">Drop your 4K <i>Berzerk</i> file here. It stays on your computer.</p><input type="file" id="file" accept=".a26,.bin,.rom,.26,application/octet-stream"><label class="file" for="file">Choose file</label></div>
-<h2>2. Which building?</h2>
+<h2>2. The title</h2>
+<fieldset><legend hidden>Title</legend><div class="seg">
+<label><input type="radio" name="title" value="yes" checked><span>Title screen<small>With a menu of the twelve games</small></span></label>
+<label><input type="radio" name="title" value="no"><span>None<small>It opens as it did in 1982</small></span></label></div></fieldset>
+<div id="look">
+<fieldset><legend><label for="word">Word</label></legend><div class="word"><input type="text" id="word" maxlength="6" value="ROBOTS" autocomplete="off" spellcheck="false"><span id="wordnote">Up to six letters</span></div></fieldset>
+<fieldset><legend>Colours</legend><div class="seg">
+<label><input type="radio" name="how" value="blend" checked><span>Gradient</span></label>
+<label><input type="radio" name="how" value="solid"><span>Solid</span></label></div>
+<div class="sw" id="hues"></div></fieldset>
+</div>
+<h2>3. Which building?</h2>
 <div class="num"><input type="number" id="building" min="1" max="9999" step="1" value="22" aria-label="Building number, 1 to 9999"><button id="other">Another one</button></div>
 <p class="hint" id="numnote">Each number from 1 to 9999 is a different map. Give a friend the number and you both have the same one.</p>
-<h2>3. The doors behind you</h2>
+<h2>4. The doors behind you</h2>
 <fieldset><legend hidden>Doors</legend><div class="seg">
 <label><input type="radio" name="doors" value="open" checked><span>Stay open<small>Turn round and walk back</small></span></label>
 <label><input type="radio" name="doors" value="shut"><span>Shut<small>As in 1982. Find a way round</small></span></label></div></fieldset>
-<h2>4. Play it or keep it</h2>
+<h2>5. Play it or keep it</h2>
 <div class="do"><button class="go" id="play" disabled>Play here</button><button id="save" disabled>Save the file</button></div>
 <p id="msg" role="status">Choose your file first.</p>
 </main>
+<section class="ideas" aria-labelledby="ideashead">
+<h2 id="ideashead">Other ideas for this patch</h2>
+<dl>
+<div><dt>A second player</dt><dd>Touch the other joystick, and you are the thing that chases.</dd><dd class="how">Planned</dd></div>
+<div><dt>Diagonal shots</dt><dd>Dennis Debro and John Payson gave the robots these in 2006. They may come as a choice, in our own code.</dd><dd class="how">Perhaps</dd></div>
+<div><dt>A map on the screen</dt><dd>It could show the rooms around you, but not where you have been. For now, the map is below.</dd><dd class="how">Perhaps</dd></div>
+<div><dt>Robot voices</dt><dd>Mike Mika added them in 2002. They are the arcade game's own recordings, and not ours to use. Atari's <a href="https://atari.com/products/berzerk-enhanced-edition">Enhanced Edition</a> has voices and diagonal shots.</dd><dd class="how">Left out</dd></div>
+<div><dt>Rooms that stay empty</dt><dd>The console has no memory left to remember which robots you shot. That one is for our open-world game.</dd><dd class="how">Won't fit</dd></div>
+</dl>
+<p>We found no earlier patch with rooms that stay. If you know of one, or have an idea, <a href="https://github.com/retroverse-studios/mind-the-walls/issues">tell us</a> and we will credit you.</p>
+</section>
 </div></div></header>
 
 <section class="band map"><div class="in">
@@ -92,10 +124,11 @@ table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1
 <section class="band low"><div class="in cols">
 <div><h2>What changes</h2>
 <p>The walls and the robots' starting places belong to the room. Lose a life and you wake in the room you were in.</p>
-<p>The robots you shot are back when you return. The console has no memory left to remember them.</p>
-<p>This is an early test. A title, a menu and a second player are planned.</p></div>
+<p>The robots you shot are back when you return.</p>
+<p>The title and its menu are ours, and so are the runner and robots on it. This is an early test.</p></div>
 <div><h2>Playing</h2>
-<table><tr><td>Arrows</td><td>Walk</td></tr><tr><td>Space</td><td>Start, then shoot the way you face</td></tr><tr><td>SELECT</td><td>Next game, 1 to 12</td></tr><tr><td>RESET</td><td>Start again at the first room</td></tr></table>
+<table><tr><td>Arrows</td><td>Walk</td></tr><tr><td>Space</td><td>Start, then shoot the way you face</td></tr><tr><td>On the title</td><td>Left and right choose the game, Space starts</td></tr><tr><td>SELECT</td><td>In a game, back to the title. On the title, the next game</td></tr><tr><td>RESET</td><td>Start again at the first room</td></tr></table>
+<p>The chaser comes if you stay too long. You can shoot a weak one, and it will be back. Nothing stops a tough one.</p>
 <p>Don't touch the walls. Game 12 is the calm one: the robots don't shoot and nothing chases you.</p>
 <p><b>In Stella,</b> F2 is RESET and F1 is SELECT. On a Mac laptop, hold Fn as well. <b>For a Harmony cartridge,</b> copy the file to its SD card.</p></div>
 <div><h2>Why you need your own file</h2>
@@ -107,7 +140,6 @@ table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1
 <footer class="band foot"><div class="in">
 <p>The patch, this page and its words were made by generative AI models under the direction of Michael Borck of RetroVerse Studios. <a href="https://github.com/retroverse-studios/mind-the-walls/blob/main/AI-USE.md">AI-USE.md</a> says which parts, and how they are checked. Part of <a href="https://mind-the-walls.retroverse.studio/">Mind the Walls</a>.</p>
 <p>Alan McNeil made <i>Berzerk</i> for the arcade at Stern, and Dan Hitchens made the Atari 2600 one. Dennis Debro took that apart and explained it. The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
-<p>If you know of an earlier version with rooms that stay put, please <a href="https://github.com/retroverse-studios/mind-the-walls/issues">tell us</a> and we will credit it.</p>
 <p>This page is not made or approved by Atari. <i>Berzerk</i> and Atari are their owners' trademarks.</p>
 <details><summary>Licences of the emulator and the parts it uses</summary><pre>6502.ts 1.1.4 (MIT)
 
@@ -630,14 +662,16 @@ ${e.getProgramInfoLog(u)}`);return new i(e,u,n,a)}delete(){let e=this._gl;e.dele
   const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
   const crc32 = (a) => { let c = ~0; for (const v of a) { c ^= v; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; };
 
-  // the places changed: where, what must be there, what goes in, and whether it is one of the doors
+  // the places changed: where, what must be there, what goes in, and which choice it belongs to
   const OURS = [0x8d, 0xf8, 0xff];
   const CHANGES = [
     [0xf8ef, [0xa5, 0xe4, 0x29, 0x03], OURS],
     [0xf2d5, [0xc6, 0xda, 0x4c], OURS],
-    [0xf8d4, [0x20, 0x86], [0x00], true],
-    [0xf837, [0xff, 0x85], [0x07], true],
-    [0xf135, [0xff, 0x85], [0x07], true],
+    [0xf8d4, [0x20, 0x86], [0x00], 'open'],
+    [0xf837, [0xff, 0x85], [0x07], 'open'],
+    [0xf135, [0xff, 0x85], [0x07], 'open'],
+    [0xf000, [0x4c, 0xac, 0xf9], OURS, 'title'],
+    [0xf209, [0x85, 0x19, 0x85], OURS, 'title'],
   ];
 
   // what a file is: { rom, known } or { error }
@@ -667,25 +701,53 @@ ${e.getProgramInfoLog(u)}`);return new i(e,u,n,a)}delete(){let e=this._gl;e.dele
     }));
   }
 
-  // want: { building, open }
+  // the word as blocks: five rows, forty wide. Null if it does not fit
+  function blocks(word, font) {
+    const w = word.toUpperCase().split('');
+    if (!w.length || w.length > 6 || !w.every((c) => font[c])) return null;
+    const rows = [0, 1, 2, 3, 4].map((r) => w.map((c) => font[c][r]).join('.'));
+    if (rows[0].length > 40) return null;
+    const left = Math.floor((40 - rows[0].length) / 2);
+    return rows.map((r) => ('.'.repeat(left) + r).padEnd(40, '.'));
+  }
+  // and as the console's six columns, bottom row first
+  function columns(rows) {
+    const up = [...rows].reverse(), out = [];
+    for (const half of [0, 20]) {
+      const pack = (from, n, bit) => up.map((r) => Array.from({ length: n }, (_, i) => (r[half + from + i] === '#') << bit(i)).reduce((a, b) => a | b, 0));
+      out.push(pack(0, 4, (i) => 4 + i), pack(4, 8, (i) => 7 - i), pack(12, 8, (i) => i));
+    }
+    return out;
+  }
+
+  // want: { building, open, title, word, ramp }. The ramp is ten colours, from the bottom of the word up
   function build(rom, want, part) {
     const ours = bytes(part.code), theirs = rom.slice();
     ours.set(mix(want.building), part.sym.Mix - 0xf000);
-    for (const [at, , now, door] of CHANGES) if (!door || want.open) theirs.set(now, at - 0xf000);
+    for (const [at, , now, choice] of CHANGES) if (!choice || want[choice]) theirs.set(now, at - 0xf000);
+    if (want.title) {
+      const pic = blocks(want.word, part.font); if (!pic) throw new Error('That word does not fit the title.');
+      columns(pic).forEach((col, i) => ours.set(col.flatMap((v) => Array(8).fill(v)), part.sym[['PF0L', 'PF1L', 'PF2L', 'PF0R', 'PF1R', 'PF2R'][i]] - 0xf000));
+      ours.set(want.ramp.flatMap((v) => Array(4).fill(v)), part.sym.NameCol - 0xf000);
+    } else for (const v of [0, 2]) ours.set([part.sym.PowerOn & 255, part.sym.PowerOn >> 8], part.sym.Vectors - 0xf000 + v);
     const out = new Uint8Array(8192); out.set(ours); out.set(theirs, 4096);
     return out;
   }
 
-  root.Patcher = { read, build, mix, plan, plans, bytes, crc32 };
+  root.Patcher = { read, build, blocks, mix, plan, plans, bytes, crc32 };
 })(typeof window === 'undefined' ? globalThis : window);
 </script>
 <script>
 {
-const PART = {"code":"puKl+hh9N/CF+qil+xh9O/CF+xh5APGouQDxheOouQDxCQGF5LkA8UpKSikDTPb4xtrG+kxc+AAAAf8B/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGwKDJQiflHhcCSO6oQeL1am+vNgwMLv1JIRN2KgrZ+ZLpsxC6sD5r49ghTJHaWfKZmUXeYMKVDLMZOKuk/1lzL5ug22P3Hb5RJwbyh6mGu8QACzlcUK9wVo32n+4xM19rh26KQQVU1w63MRpHzxbL19zeEDU3iqdKA3ksgsRFflyU5LRtx8Lsdr2BzNEov4zgfFkLuyKDkame0GgTQi4iZT4azBRcH+nk6Bgpr/IfKlTFtuLdiaSF0tRieY47UZV7yJ3vCuQmfI1k9Ph5oVMmN4PTR1XBFM+8p/0B1cr7Pk+087I8Tehzlq5xYgVsmDhIZfyLf/l3TVqikDOfZbp3///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9MMPD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////435/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////0wA8OqN+f///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////435////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////rPms+Q==","sym":{"Mix":61696}}, KNOWN = 780880735;
+const PART = {"code":"////TNvypuKl+hh9PfCF+qil+xh9QfCF+xh5APGouQDxheOouQDxCQGF5LkA8UpKSikDTPb4xtrG+kxc+AAAAf8B/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGwKDJQiflHhcCSO6oQeL1am+vNgwMLv1JIRN2KgrZ+ZLpsxC6sD5r49ghTJHaWfKZmUXeYMKVDLMZOKuk/1lzL5ug22P3Hb5RJwbyh6mGu8QACzlcUK9wVo32n+4xM19rh26KQQVU1w63MRpHzxbL19zeEDU3iqdKA3ksgsRFflyU5LRtx8Lsdr2BzNEov4zgfFkLuyKDkame0GgTQi4iZT4azBRcH+nk6Bgpr/IfKlTFtuLdiaSF0tRieY47UZV7yJ3vCuQmfI1k9Ph5oVMmN4PTR1XBFM+8p/0B1cr7Pk+087I8Tehzlq5xYgVsmDhIZfyLf/l3TVqikDOfZbp3///////////////9M5/L///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9MNvB42KkAqpUA6ND78CelgMkQkALpBqiIqQCif5WAyhD7oiyVAMrgAtD5hJCpAoUBrYQC0Pui/5qpA4WZqQKiA4UChQGFAoUAhQLK0PuGAKkrjZYC5pEg3fQgXPUgtvWiArWcIMv0yhD4hQKFKq6EAtD7hQKGAYYKohAgxfSgJ7nI+sSi0AKpDoUChQi5tPmFDbkA+oUOuSj6hQ/quVD6hQ25ePqFDuq5oPqFD4gQ0KIAhQKGDYYOhg+pBYUKogkgxfSlo4UIogQguvSpMKIAoB+FAoUNhg6GD7GkvuD7hQKFG4YGsaaFHLGohQe5QPwlmoUdiDAIvuD7saRMt/PIhQKEG4QchB2iBCC69IUChA2EDoQPhAuEDIUrqQOFBIUFhSWFJqIAqTsgy/ToqUMgy/SFAoUqogQgxfSiAIaghQK1tIUGhQeKCqq1q4W7hb2Fv4XBhcOFxbWqGIW6aQWFvGkFhb5pBYXAaQWFwmkFhcSFAoUCqQSFoiAA96ag6OAF0LqiBSDF9KkChQKFAakkjZYCqQCFJYUmpZXQGSBT9aWRSil/haKpPDjlooWirYQC0PtMFfOpAIUEhQWFGYUrppDoiskKkAJpBYWAqQKFgaSRqQCFgoWDhYSi/5qihUyx+an/hQKFDYUOhQ/KhQLK0PtgOIUC6Q+w/EkHCgoKCpUglRBgrYICSrAFqQGFlWBKrYACKfCQAgkBJDwQAgkCppKGoIWSqCkC8A2KKQLQBKWU0NepAYWUivAgxKDwBqkAhZPwDOaTpZPJGpAOqROFk5hKkAeYEAQKEAxgppDo4AyQC6IA8AemkMoQAqILhpCpDIUXqQSFFYWWYKWW8ALGloUZYKSQmKIAIJ/1uWD8IJ/1uWz8IJ/1uXj8IJ/1qRQgn/WiBL2x9ZW0yhD4pZEpINAChbilkUpFkSkdyRGphrACqYSFo2CEoKi5hPyVqui5mfyVquikoGAOmJiYKuaXpZfJ9pASqQCFl4WahZupA4WZpZhJCIWYpZiFC4UMpZdKSqopA6i56/aFpLnv9oWlikopAai58/aFprn19oWnqQCFqKn8hamll6aY8AU46UyQDsmZsAqFoSDd9oWcTCb2qQCFoYWcqcCFpKn7haWlm/AGxpvQAsaZpZrQF6WY8DClockY8ATJONAmGGkKCQKFmtAdGGkEhZqmmaWXOMrwBOkQsPnFmrAIqQCFmqkQhZulmhhpBCDd9oWeqQCFn6aZpZspBPAByqWb8AipIIWoqfyFqaWXpJjQBTjpLJAvyjAshaCGxuAA8Ag46RCQGMrQ+MmZsBHmnyDd9qaY0Aamn+ACsAKFnabGpaBMlvamn9AKhp2pwIWmqfuFp73n9oUFqSCFBGCkmPAFSf84aZhgAAABAwAgQGD7+/v7gKD7+wAAAAAAAAAAAKSisbqFG4UCsbyFHLG+hRuxwIWhscSqscKopaGFHIQbhhyFG6SisbqFG4UCsbyFHLG+hRuxwIWhscSqscKopaGFHIQbhhyFG8aiELSpAIUChRuFHIUbhRxg/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////435/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////0wG8OqN+f///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////435////jfn/QEBAQEBAQEBAQEBAQEBAQMDAwMDAwMDAQEBAQEBAQEDAwMDAwMDAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACcnJycnJycnSEhISEhISEjIyMjIyMjIyCgoKCgoKCgox8fHx8fHx8c8PDw8PDw8PEVFRUVFRUVFPT09PT09PT1FRUVFRUVFRTw8PDw8PDw84ODg4ODg4OAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBDg4ODg4ODg4AgICAgICAgIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIPj4+Pj4+Pj4PDw8PDw8PDxAQEBAQEBAQDg4ODg4ODg4BAQEBAQEBAR4eHh4eHh4eQkJCQkRERERGRkZGNjY2Njg4ODgoKCgoKioqKhoaGhocHBwcHh4eHgAAAAAAAAAAAAAAAAAAAAAAg4PCwkZGbGw4ODAwsrK/v3h4MDAYGBwcGBgAAAAAAAAQEBoaNDQsLDg4MDCysn9/cHAwMBgYHBwYGAAAAAAAAIODwsJGRmxsODgwMLKyv794eDAwGBgcHBgYAAAAAAAADAzIyGhoODgwMDAwcnJ/f3BwMDAYGBwcGBgAAAAAAABsbCQkJCS9vb29vb1+fhgYfn7x8fHxfn4QEBAQAAAAAAYGYmIkJDw8//+9vX5+GBh+fvHx8fF+fhAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCpaWlpaWlioq2NjY2NjY2Ng8PDw8PDwkJAAAAAAAAAoKCAgICBgYGhoaGhwcBgYYGBwcHBwaGgoKRkYAAAAODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODgAAAAAAAAAAAAAAAAAAAAICAAAAAAAAAAAAAAAAAAAADAwMDAwMDAwMDQ0NDg8QDg8QDg8QEA8OEREREhISExMTERERrswAHjxaeJa00gAePFp4lrTSAB48/Pz9/f39/f39/f7+/v7+/v7+////AgQIBAIOCgoIDqqq7q5K4IDAgODgQEDAQIBAIECAAgQIBAIOCgoIDqqq7q5K4IDAgODggOAg4IBAIECAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIECAQCDgoKCA6qqu6uSuCAwIDg4CDgIOCAQCBAgAIECAQCDgoKCA6qqu6uSuCAwIDgICDgoKCAQCBAgAIECAQCDgoKCA6qqu6uSuCAwIDg4CDggOCAQCBAgAIECAQCDgoKCA6qqu6uSuCAwIDg4KDggOCAQCBAgAIECAQCDgoKCA6qqu6uSuCAwIDgICAgIOCAQCBAgAIECAQCDgoKCA6qqu6uSuCAwIDg4KDgoOCAQCBAgAIECAQCDgoKCA6qqu6uSuCAwIDg4CDgoOCAQCBAgAgQIBAIOiorIjmrqru6K4MBAQOBuCgoKDggEAgQIAAAAAAAAAAAAAAAAAAAAAAIECAQCDoqKyI5q6q7uiuDAQEDgbgQEDAQIBAIECAIECAQCDoqKyI5q6q7uiuDAQEDgbggOAg4IBAIECCuqsqq7s6qyqrOTkJOSO4OAg4IDq6q6qqu5KSkpO4rKioqM4OAg4KDq6q6Kqu5qampuzoSEhK7uKiooDgCAgICA7ioqKg4OiIjIjqrqLuqk7qisyK7gIAAgIArOjsqK6oqOyqSg4ICgoOqKjsqqbuKu6I7qCgwKLhOSkpK7u6qqqiuoKDgoKDqio6K6q6i7qhO6orMiu7uhISEjo6IzIjuCgoOCgRAQEBA4O5KSspO7qqqqu4AAAAAAAAAAAAAAAAAAAAA7oSEhI6OiMyI7goKDgoEQEBAQODuiuoq7u6qqqrurqqqqs4KCgoKDOqOzorqDggICAjkSkpK6u6CzojuIyExITurKjMqu4MAAwKDkpKTErmpqbGpOzgIOCC4////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////2/Lb8g==","sym":{"Bot0":64384,"Bot1":64416,"BotCol":64512,"ChaserWord":64620,"HINT":20,"HitCol":64544,"LifeWord":64632,"Mix":61696,"NameCol":64200,"PF0L":63924,"PF0R":64080,"PF1L":64000,"PF1R":64120,"PF2L":64040,"PF2R":64160,"PowerOn":63916,"Run0":64256,"Run1":64288,"Run2":64320,"Run3":64352,"RunCol":64480,"ShootWord":64608,"ShotRow":64576,"Vectors":65532,"WordHi":64665,"WordLo":64644},"font":{"A":[".###.","#...#","#####","#...#","#...#"],"B":["####.","#...#","####.","#...#","####."],"C":[".####","#....","#....","#....",".####"],"D":["####.","#...#","#...#","#...#","####."],"E":["#####","#....","####.","#....","#####"],"F":["#####","#....","####.","#....","#...."],"G":[".####","#....","#..##","#...#",".###."],"H":["#...#","#...#","#####","#...#","#...#"],"I":["###",".#.",".#.",".#.","###"],"J":["...##","....#","....#","#...#",".###."],"K":["#...#","#..#.","###..","#..#.","#...#"],"L":["#....","#....","#....","#....","#####"],"M":["#...#","##.##","#.#.#","#...#","#...#"],"N":["#...#","##..#","#.#.#","#..##","#...#"],"O":[".###.","#...#","#...#","#...#",".###."],"P":["####.","#...#","####.","#....","#...."],"Q":[".###.","#...#","#...#","#..#.",".##.#"],"R":["####.","#...#","####.","#..#.","#...#"],"S":[".####","#....",".###.","....#","####."],"T":["#####","..#..","..#..","..#..","..#.."],"U":["#...#","#...#","#...#","#...#",".###."],"V":["#...#","#...#","#...#",".#.#.","..#.."],"W":["#...#","#...#","#.#.#","##.##","#...#"],"X":["#...#",".#.#.","..#..",".#.#.","#...#"],"Y":["#...#",".#.#.","..#..","..#..","..#.."],"Z":["#####","...#.","..#..",".#...","#####"]},"looks":{"Sunset":{"solid":28,"blend":[66,68,70,54,56,40,42,26,28,30]},"Orange":{"solid":40,"blend":[34,36,38,38,40,40,42,42,44,46]},"Red":{"solid":70,"blend":[64,66,66,68,68,70,72,74,76,78]},"Violet":{"solid":88,"blend":[98,100,102,86,88,88,90,74,76,78]},"Blue":{"solid":136,"blend":[130,132,134,134,136,152,154,154,156,158]},"Green":{"solid":200,"blend":[178,180,182,198,200,200,202,218,220,222]},"Silver":{"solid":10,"blend":[4,4,6,6,8,8,10,10,12,14]}}}, PAL = '0000004a4a4a6f6f6f8e8e8eaaaaaac0c0c0d6d6d6ececec48480069690f86861da2a22abbbb35d2d240e8e84afcfc547c2c00904811a26221b47a30c3903dd2a44adfb755ecc860901c00a33915b55328c66c3ad5824ae39759f0aa67fcbc74940000a71a1ab83232c84848d65c5ce46f6ff08080fc909084006497197aa8308fb846a2c659b3d46cc3e07cd2ec8ce050008468199a7d30ad9246c0a459d0b56ce0c57ceed48cfc140090331aa34e32b56848c67f5cd5956fe3a980f0bc90fc000094181aa72d32b84248c8545cd6656fe47580f08490fc001c88183b9d2d57b04272c2548ad265a0e175b5ef84c8fc0030641850802d6d984288b054a0c565b7d975cceb84e0fc00403018624e2d8169429e8254b89965d1ae75e7c284fcd40044001a661a32843248a0485cba5c6fd26f80e88090fc90143c00355f18527e2d6e9c4287b7549ed065b4e775c8fc843038005059166d762b88923ea0ab4fb7c25fccd86ee0ec7c482c00694d14866a26a28638bb9f47d2b656e8cc63fce070', KNOWN = 780880735;
 const $ = (id) => document.getElementById(id);
 let mine = null, walls = null, player = null, playing = false, busy = false;
 const number = () => { const v = $('building').value.trim(), n = Number(v); return /^\d+$/.test(v) && n >= 1 && n <= 9999 ? n : 0; };
-const want = () => ({ building: number(), open: document.querySelector('input[name=doors]:checked').value === 'open' });
+const pick = (n) => document.querySelector(`input[name=${n}]:checked`).value, colour = (c) => '#' + PAL.substr((c >> 1) * 6, 6);
+const ramp = (look, how) => how === 'solid' ? Array(10).fill(PART.looks[look].solid) : PART.looks[look].blend;
+const want = () => ({ building: number(), open: pick('doors') === 'open', title: pick('title') === 'yes', word: $('word').value, ramp: ramp(pick('hue'), pick('how')) });
+$('hues').innerHTML = Object.keys(PART.looks).map((n, i) => `<label title="${n}"><input type="radio" name="hue" value="${n}" aria-label="${n}"${i ? '' : ' checked'}><i></i></label>`).join('');
+const swatches = () => { for (const r of document.querySelectorAll('input[name=hue]')) r.nextElementSibling.style.background = `linear-gradient(${[...ramp(r.value, pick('how'))].reverse().map((c, k) => `${colour(c)} ${k * 10}% ${k * 10 + 10}%`).join(',')})`; };
 const say = (t, bad) => { $('msg').textContent = t; $('msg').classList.toggle('bad', !!bad); };
 
 // --- drawings. A room is 40 blocks across and 44 down; the plans inside come from the visitor's file ---
@@ -703,6 +765,37 @@ function drawFirst() {
   g.fillStyle = '#000'; g.fillRect(0, 0, 640, 424); g.fillStyle = LIVE;
   room(g, 0, 16, 640, 352, walls && walls[Patcher.plan(Patcher.mix(b), 1, 0)], w.open); man(g, 34, 168, 4, 4);
 }
+
+// --- the title, drawn from the same bytes the cartridge gets. The chase is the one in src/title.asm ---
+const code = Patcher.bytes(PART.code), S = PART.sym, byte = (n, i) => code[S[n] - 0xf000 + i];
+const go = { tick: 0, road: 118, back: false, alive: 3, shot: 0, hit: 0 };
+const last = () => go.road - 16 * (go.alive - 1);
+function step() {
+  go.tick++; if (++go.road >= 246) Object.assign(go, { road: 0, back: !go.back, alive: 3, shot: 0, hit: 0 });
+  if (go.hit && !--go.hit) go.alive--;
+  const man = go.road - 76;
+  if (go.shot) { go.shot += 4; if (go.shot > last()) { go.shot = 0; go.hit = 16; } } else if (go.back && (man === 24 || man === 56)) go.shot = man + 10;
+}
+function drawTitle() {
+  const g = $('preview').getContext('2d'), w = want(), box = (x, y, n, h, c) => { g.fillStyle = c; g.fillRect(x * 4, y * 2, n * 4, h * 2); };
+  box(0, 0, 160, 212, '#000');
+  const rows = Patcher.blocks(w.word, PART.font) || [], glint = 60 - (go.tick >> 1 & 127);
+  rows.forEach((r, k) => { for (let l = 0; l < 8; l++) { const up = 39 - k * 8 - l, c = colour(up === glint ? 14 : w.ramp[up >> 2]); [...r].forEach((b, i) => b === '#' && box(i * 4, 16 + k * 8 + l, 4, 1, c)); } });
+  const t = go.tick & 255, wall = colour(((t >> 1 ^ t) & 0x1d) >= 0x11 ? 0x86 : 0x84), across = (p) => go.back ? 152 - p : p;
+  const figure = (shape, paint, p) => { if (p < 0 || p > 152) return; for (let l = 0; l < 32; l++) { const bits = byte(shape, l); for (let i = 0; i < 8; i++) if (bits >> (go.back ? i : 7 - i) & 1) box(across(p) + i, 102 - l, 1, 1, colour(byte(paint, l))); } };
+  figure('Run' + (go.road >> 2 & 3), 'RunCol', go.back ? go.road - 76 : go.road);
+  for (let k = 0; k < go.alive - (go.hit & 4 ? 1 : 0); k++) figure('Bot' + (go.road >> 3 & 1), go.hit ? 'HitCol' : 'BotCol', go.road - (go.back ? 0 : 44) - 16 * k);
+  if (go.shot) box(across(go.shot + 4), 86, 4, 2, colour(byte('RunCol', 16)));
+  box(0, 66, 160, 4, wall); box(0, 104, 160, 4, wall); box(0, 66, 8, 42, wall); box(152, 66, 8, 42, wall);
+  [[0, 0x0e], [byte('ShootWord', 0), 0x98], [byte('ChaserWord', 0), 0x98], [byte('LifeWord', 0), 0x98], [S.HINT, 0x2a]].forEach(([n, c], k) => {
+    if (k === 4 && !(go.tick & 32)) return; const at = (byte('WordLo', n) | byte('WordHi', n) << 8) - 0xf000;
+    for (let col = 0; col < 6; col++) for (let r = 0; r < 5; r++) for (let b = 0; b < 8; b++) if (code[at + col * 5 + 4 - r] >> (7 - b) & 1) box(56 + col * 8 + b, 118 + k * 14 + r * 2, 1, 2, colour(c));
+  });
+}
+const drawScreen = () => want().title ? drawTitle() : drawFirst();
+const still = matchMedia('(prefers-reduced-motion: reduce)'); let lastT = 0;
+function roll(t) { if (!playing && !still.matches && t - lastT > 30) { const n = Math.min(4, Math.round((t - lastT) / 16.7)); lastT = t; if (want().title) { for (let i = 0; i < n; i++) step(); drawTitle(); } } requestAnimationFrame(roll); }
+
 const ACROSS = 9, DOWN = 7, X0 = -3, Y0 = -3;
 function drawMap() {
   const c = $('map'), g = c.getContext('2d'), w = number(), W = c.width / ACROSS, H = c.height / DOWN, m = Patcher.mix(w || 1);
@@ -718,13 +811,15 @@ function drawMap() {
 }
 
 function refresh() {
-  const n = number(), ready = mine && n && !busy;
+  const w = want(), n = w.building, word = !w.title || !!Patcher.blocks(w.word, PART.font), ready = mine && n && word && !busy;
+  $('look').hidden = !w.title; $('wordnote').classList.toggle('bad', !word); swatches();
+  $('wordnote').textContent = word ? 'Up to six letters' : w.word ? 'Letters A to Z only, and short enough to fit' : 'Type a word';
   $('numnote').classList.toggle('bad', !n);
   $('play').disabled = $('save').disabled = !ready; $('savemap').disabled = !(walls && n); $('play').textContent = playing ? 'Play with these choices' : 'Play here';
-  if (!n) say('Choose a building from 1 to 9999.', true); else if (!mine) say('Choose your file first.'); else say('Ready: an 8K cartridge.');
-  if (!playing) $('tvnote').textContent = walls ? 'A drawing of your first room. Choose Play here for the real thing.' : 'A drawing. Choose your file to see the real walls.';
-  drawFirst(); drawMap();
-  try { localStorage.setItem('rooms-that-stay', JSON.stringify({ b: n || 22, o: want().open })); } catch { /* not kept */ }
+  if (!n) say('Choose a building from 1 to 9999.', true); else if (!word) say('Change the word on the title.', true); else if (!mine) say('Choose your file first.'); else say('Ready: an 8K cartridge.');
+  if (!playing) $('tvnote').textContent = w.title ? 'A drawing of your title. Choose Play here for the real thing.' : walls ? 'A drawing of your first room. Choose Play here for the real thing.' : 'A drawing. Choose your file to see the real walls.';
+  drawScreen(); drawMap();
+  try { localStorage.setItem('rooms-that-stay', JSON.stringify({ b: n || 22, o: w.open, t: w.title, w: word ? w.word : '', h: pick('hue'), s: pick('how') })); } catch { /* not kept */ }
 }
 async function take(file) {
   if (!file) return;
@@ -772,8 +867,8 @@ for (const [id, way] of [['kreset', 'reset'], ['kselect', 'select']]) {         
 $('tube').addEventListener('keydown', (e) => { if (playing && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault(); });
 addEventListener('resize', () => { if (playing) player.resize(); });
 
-try { const o = JSON.parse(localStorage.getItem('rooms-that-stay')); if (o) { $('building').value = o.b; if (!o.o) document.querySelector('input[name=doors][value=shut]').checked = true; } } catch { /* start fresh */ }
-refresh();
+try { const o = JSON.parse(localStorage.getItem('rooms-that-stay')); if (o) { $('building').value = o.b; for (const [n, v] of [['doors', o.o ? 'open' : 'shut'], ['title', o.t === false ? 'no' : 'yes'], ['hue', o.h], ['how', o.s]]) { const r = document.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; } if (o.w) $('word').value = o.w; } } catch { /* start fresh */ }
+refresh(); requestAnimationFrame(roll);
 }
 </script>
 </body>

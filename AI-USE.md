@@ -8,14 +8,14 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - **Research.** Read the published disassembly of *Berzerk* and a copy of its manual, and searched for who owns the game and what others have made from it.
 - **Code.** Wrote all of the patch in [`patch/`](patch/): the 6507 assembly, the Python that joins the parts, and the test scripts.
 - **Web pages.** Wrote the words and code of [the page](https://mind-the-walls.retroverse.studio/) and the patcher.
-- **Pictures.** Drew the building, the robots and the lit room on the page, as code. The pictures of the game are taken from the original and patched cartridges running in an emulator. The moving one is played by a script.
+- **Pictures.** Drew the building, the robots and the lit room on the page, and the runner, robots and lettering on the patch's title screen, as code. The pictures of the game are taken from the original and patched cartridges running in an emulator. The moving one is played by a script.
 - **Tests.** Ran the original and the patched game in an emulator with no window, and fixed the faults that showed up.
 
-There is no sound, voice, manual or art for the open-world game yet.
+The only sound is a click in the title's menu. There is no voice, manual or art for the open-world game yet.
 
 ## What I did
 
-I had the idea of treating *Berzerk* as I had treated *Combat*: the real cartridge, patched, as the arcade game, and an open world of our own beside it. I chose the name from a list. Offered three stories, I asked for all three in one and brought a version of how they fit together, which is in [`docs/input-merged-concept.md`](docs/input-merged-concept.md). I asked for the patch to have rooms, a menu and a second player, each as a choice. I asked whether the story could have two endings instead of one, and agreed the plan for three that came of it. I asked for the web page and the patcher. [`JOURNAL.md`](JOURNAL.md) records it as it happened.
+I had the idea of treating *Berzerk* as I had treated *Combat*: the real cartridge, patched, as the arcade game, and an open world of our own beside it. I chose the name from a list. Offered three stories, I asked for all three in one and brought a version of how they fit together, which is in [`docs/input-merged-concept.md`](docs/input-merged-concept.md). I asked for the patch to have rooms, a menu and a second player, each as a choice. I asked whether the story could have two endings instead of one, and agreed the plan for three that came of it. I asked for the web page and the patcher, and for a title screen with a runner and robots chasing each other, in a gradient or one colour. [`JOURNAL.md`](JOURNAL.md) records it as it happened.
 
 ## What AI did not make
 
@@ -27,7 +27,7 @@ The tools: the [dasm](https://dasm-assembler.github.io/) assembler, the [Stella]
 
 I check the work by playing it. I play every game in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those next. The first test build of the patch is new today, and what I find when I play it will go in [`JOURNAL.md`](JOURNAL.md). I do not review the code line by line; the automated checks do that job.
 
-The automated checks walk round the map and back on both the original and the patched game, play two minutes of each of the twelve games with the stick pushed about at random, and count the TV lines of every frame. They also check that the patcher page makes exactly the same file as the build does, and that it holds nothing of the original. [`patch/README.md`](patch/README.md) lists them.
+The automated checks walk round the map and back on both the original and the patched game, play two minutes of each of the twelve games with the stick pushed about at random, start every game from the title at ten different moments, and count the TV lines of every frame. They also check that the patcher page makes exactly the same file as the build does, and that it holds nothing of the original. [`patch/README.md`](patch/README.md) lists them.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/mind-the-walls/issues) or send a pull request.
 
