@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind the Walls: rooms that move, for the Atari 2600</title>
+<meta name="description" content="Mind the Walls grows the 1982 robot maze into a building that rearranges itself behind you. The arcade half is an early test you can play now, with your own copy of Berzerk.">
+<meta property="og:title" content="Mind the Walls">
+<meta property="og:description" content="Every room you leave is rebuilt behind you. Who keeps moving the walls? An open world for the Atari 2600, at the ideas stage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mind-the-walls.retroverse.studio/">
+<meta property="og:image" content="https://mind-the-walls.retroverse.studio/assets/building.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6b1426">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Mulish:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* an old hotel at night: wine carpet, pink paper, brass, and live blue walls */
+:root{color-scheme:light;--wine:#6b1426;--deep:#3c0a16;--paper:#fbe9e7;--sheet:#fff8f6;--ink:#34101a;--soft:#75505a;--brass:#f0bd55;--live:#4a52cf;--rule:#e3bfbf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Mulish,"Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,canvas{display:block;max-width:100%;image-rendering:pixelated}img{height:auto}
+a{color:#3a41b8;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--live);outline-offset:3px}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,.rule,.bar b{font-family:"Josefin Sans",Futura,"Century Gothic",sans-serif}
+.bar{background:var(--deep)}
+.bar .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between;padding-block:4px}
+.bar a{color:#ffe9e4;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.bar a:hover{text-decoration:underline}.bar b{font-size:20px;padding-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+#house{width:100%;aspect-ratio:384/136;min-height:250px;max-height:560px;object-fit:cover;background:#1d040b}
+.top{background:var(--wine);color:#ffe9e4;padding-block:clamp(26px,4vw,48px)}
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(24px,5vw,64px);align-items:center}
+.top :focus-visible,footer :focus-visible,.bar :focus-visible{outline-color:var(--brass)}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:0;font-weight:700;color:#fff}
+h2{font-size:clamp(28px,3.8vw,40px);line-height:1.1;margin:0 0 14px;font-weight:700}
+h3{font-size:24px;line-height:1.2;margin:0 0 8px;font-weight:700}
+p{margin:0 0 14px;max-width:66ch}
+.lede{font-size:19px;line-height:1.5}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--wine);border-radius:6px;color:var(--ink);font-weight:700;text-decoration:none}
+.btn.main{background:var(--wine);color:#fff}.btn:hover{text-decoration:underline}
+.top .btn{border-color:var(--brass);color:#fff}.top .btn.main{background:var(--brass);color:var(--deep)}
+section{padding-block:clamp(44px,6vw,76px) 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card>div{padding:20px clamp(18px,2.4vw,28px) 24px}
+.card img,.card canvas{width:100%;aspect-ratio:640/424;object-fit:cover}
+.state{display:inline-block;font-weight:700;font-size:15px;padding:2px 10px;border-radius:4px;margin:0 0 10px;background:#d9dbff;color:#23286e}
+.state.soon{background:var(--brass);color:#3a2205}
+.world{margin-top:clamp(44px,6vw,76px);background:var(--deep);color:#ffe3dd;padding-block:clamp(44px,6vw,76px)}
+.world h2,.world h3{color:#fff}
+.aside{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rule{font-size:clamp(26px,3.4vw,36px);line-height:1.2;font-weight:600;color:var(--brass);margin:0 0 18px;max-width:20em}
+.kit{list-style:none;margin:0;padding:0}
+.kit li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:center;padding:14px 0;border-top:1px solid #7b2c3c}
+.kit li:last-child{border-bottom:1px solid #7b2c3c}
+.kit canvas{width:84px;height:72px;border-radius:6px;background:#1d040b}.kit p{margin:0}
+figure{margin:22px 0 0}figure img{width:100%;border-radius:8px}
+figcaption{font-size:16px;line-height:1.45;color:var(--soft);margin-top:8px}
+.steps{padding-left:24px;margin:0 0 18px}.steps li{margin-bottom:8px;max-width:60ch}
+.note{background:#f5d3cf;border-radius:8px;padding:22px clamp(18px,2.4vw,28px)}.note p:last-child{margin:0}
+footer{margin-top:clamp(52px,7vw,88px);background:var(--deep);color:#f6d9d3;font-size:16px;padding-block:28px}
+footer a{color:var(--brass)}footer p{margin:0 0 8px}
+@media(max-width:800px){.two,.aside,.top .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="#top"><b>Mind the Walls</b></a>
+  <nav aria-label="On this page"><a href="#arcade">The arcade game</a><a href="#patch">Patch your copy</a><a href="#world">The open world</a><a href="#made">How it is made</a></nav>
+</div></div>
+
+<header id="top">
+  <canvas id="house" width="384" height="136" role="img" aria-label="A building seen from above, all small rooms. A visitor walks from room to room, and behind them the robots rearrange the walls. Two rooms are warm and lit, and never change. A lamp drifts through the walls after the visitor."></canvas>
+  <div class="top"><div class="in">
+    <h1>Mind the Walls</h1>
+    <div><p class="lede">A maze of rooms, walls that kill, and robots that never stop. The arcade half is an early test you can play today. The open world is still being dreamed up.</p>
+    <div class="go"><a class="btn main" href="patcher.html">Patch and play</a><a class="btn" href="#world">See the open world</a></div></div>
+  </div></div>
+</header>
+
+<main>
+<section><div class="in">
+  <h2>One small game, and the world behind it</h2>
+  <p><em>Berzerk</em> came to the Atari 2600 in 1982. Every door leads to another room of robots, and there is always another door. We start there and build outwards, as we did with <a href="https://dot-and-dash.retroverse.studio/"><em>Dot &amp; Dash</em></a>, which has an arcade game and an open-world one.</p>
+  <div class="two">
+    <article class="card">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/room.png"><img src="assets/arcade.gif" width="640" height="424" alt="The patched game: a player shoots some robots, walks out of the top of a room into another, then comes back down to find the same walls"></picture>
+      <div><p class="state">Early test, plays now</p><h3>The arcade game</h3>
+      <p>The original <em>Berzerk</em>, with rooms that stay where they are. You bring your own copy, and our page adds the rest. The player in the picture is one of our test scripts.</p>
+      <a class="btn" href="#arcade">What it changes</a></div>
+    </article>
+    <article class="card">
+      <canvas id="warm" width="96" height="64" role="img" aria-label="A warm, lit room. A robot in a bow tie holds out a tray with a cup on it, beside an empty chair."></canvas>
+      <div><p class="state soon">Coming later</p><h3>The open world</h3>
+      <p>Our own game, with our own rooms, robots, voices and story. It is at the ideas stage, and there is nothing to play yet. The picture is a drawing.</p>
+      <a class="btn" href="#world">The idea</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="arcade"><div class="in">
+  <h2>The arcade game: go back, and it is still there</h2>
+  <p>The 1982 cartridge has four sets of walls and picks one at random at every door. It shuts the door behind you, too. The patch gives every room a place on a map, 256 rooms across and 256 down. Turn round, and you find the room you left.</p>
+  <figure><img src="assets/rooms-that-stay.png" width="1016" height="518" alt="Two rows of three pictures. Above, the original: a room, the next room, and a different room on the way back. Below, the patched game: a room, the next room, and the first one again."><figcaption>Out to the right and back again, on the original and on the patched one.</figcaption></figure>
+  <p style="margin-top:18px">Nine bytes of the original change. A title, a menu, and a second player who takes over the thing that chases you are planned.</p>
+</div></section>
+
+<section id="patch"><div class="in aside">
+  <div>
+    <h2>Patch your own copy</h2>
+    <ol class="steps">
+      <li>Open the patcher, or download it. It is one web page, and it works with the internet off.</li>
+      <li>Give it your own <em>Berzerk</em> ROM, the 1982 American 4K file.</li>
+      <li>Choose a building. There are 9,999, and the page draws you a map of each.</li>
+      <li>Play it there, or save it for Stella or a Harmony cartridge.</li>
+    </ol>
+    <div class="go"><a class="btn main" href="patcher.html">Open the patcher</a><a class="btn" href="patcher.html" download>Download it</a></div>
+  </div>
+  <div class="note">
+    <h3>Why isn't it ready to play?</h3>
+    <p><em>Berzerk</em> belongs to Atari. A patched copy is still a copy, so we don't share one, on this page or as a download.</p>
+    <p>The patcher holds only the part we made. Your file stays on your computer.</p>
+  </div>
+</div></section>
+
+<div class="world" id="world"><div class="in aside">
+  <div>
+    <h2>Somebody keeps moving the walls</h2>
+    <p>In the 1982 game, the room you leave is gone. Go back and there is another in its place. We took that as the truth about a building.</p>
+    <p class="rule">Every room you leave is rebuilt behind you.</p>
+    <p>The robots do it. They have been at it for longer than anyone has counted, and nobody has told them to stop. If you want a room to hold still, you can empty it. Or you can find out what it is for.</p>
+    <p>Then you come to a room that has never changed at all.</p>
+    <p>What you do on the way decides how it ends.</p>
+  </div>
+  <div>
+    <h3>Three things to know</h3>
+    <ul class="kit">
+      <li><canvas data-pic="wall" width="28" height="24"></canvas><p><b>The walls are live.</b> Don't lean on one. They also seem to notice when you stay.</p></li>
+      <li><canvas data-pic="robot" width="28" height="24"></canvas><p><b>The robots can talk.</b> You have to stand still to hear them. They will have voices recorded for this game, and it is not "Intruder alert".</p></li>
+      <li><canvas data-pic="lamp" width="28" height="24"></canvas><p><b>Somebody comes with a lamp.</b> You can't stop him, and walls don't. Is he after you, or after something else?</p></li>
+    </ul>
+  </div>
+</div></div>
+
+<section id="made"><div class="in">
+  <h2>How it is made</h2>
+  <p>Mind the Walls is made with the help of generative AI models, under the direction of Michael Borck. The models wrote the design documents, the 6507 assembly, the tools, the tests and this page, and drew the pictures as code. Michael chose what the game is, and checks the work by playing it. He does not review the code line by line; automated checks do that job. <a href="https://github.com/retroverse-studios/mind-the-walls/blob/main/AI-USE.md">AI-USE.md</a> says which parts the models made and how the work is checked. <a href="https://github.com/retroverse-studios/mind-the-walls/blob/main/JOURNAL.md">The journal</a> records what was asked, turned down and decided. It gives away the story.</p>
+  <p>Alan McNeil made <em>Berzerk</em> for the arcade at Stern, and Dan Hitchens made the Atari 2600 one. Dennis Debro took that apart and wrote down how it works, and the patch could not have been made without that work. The patcher's emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
+  <p>Mike Mika gave the 2600 game its voices in 2002, and Dennis Debro and John Payson gave its robots diagonal shots in 2006. Atari now sells a <a href="https://atari.com/products/berzerk-enhanced-edition"><em>Berzerk Enhanced Edition</em></a> with both. We looked for an earlier version with rooms that stay put and did not find one. If you made one, or know who did, please <a href="https://github.com/retroverse-studios/mind-the-walls/issues">tell us</a> and we will credit it here.</p>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>A <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> project for the Atari 2600, made with the help of generative AI models. See also <a href="https://worlds.retroverse.studio/">Cartridge Worlds</a> and the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a>.</p>
+  <p>Atari, Atari 2600 and <em>Berzerk</em> are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+
+<script>
+{
+// Everything here is our own drawing: none of it comes from Berzerk.
+const C = { '#': '#e9b64e', o: '#2a0711', r: '#d2304a', s: '#f3b58c', c: '#f7dcd6', k: '#c7803a', w: '#fff3cf', b: '#34070f', g: '#ffd977' };
+const ROBOT = ['...####...', '..######..', '..#o##o#..', '..######..', '....##....', '.##r##r##.', '##.#rr#.##', '#..####..#', '#..####..#', '...#..#...', '..##..##..'];
+const TRAY = ['...####......', '..######.....', '..#o##o#..ww.', '..######..wwk', '....##....ww.', '.##r##r##cccc', '##.#rr#.###..', '#..####......', '#..####......', '...#..#......', '..##..##.....'];
+const GUEST = ['..ss..', '..ss..', '.cccc.', 'cccccc', 's.cc.s', '..cc..', '..cc..', '.k..k.', '.k..k.'];
+const CHAIR = ['......rr', '......rr', '......rr', 'rr....rr', 'rrrrrrrr', 'rrrrrrrr', 'bbbbbbbb', 'b......b', 'b......b'];
+const TABLE = ['..ww....', 'cccccccc', '...bb...', '...bb...', '..bbbb..'];
+const LAMP = ['..k..', '.kkk.', '.ggg.', '.gwg.', '.ggg.', '.kkk.'];
+const put = (g, pic, x, y) => pic.forEach((l, r) => [...l].forEach((c, i) => { if (C[c]) { g.fillStyle = C[c]; g.fillRect(Math.round(x) + i, Math.round(y) + r, 1, 1); } }));
+const glow = (g, x, y, r) => { for (const [k, a] of [[1, .1], [.7, .12], [.4, .16]]) { g.fillStyle = `rgba(255,206,110,${a})`; for (let d = -r * k; d <= r * k; d++) { const w = Math.round(Math.sqrt((r * k) ** 2 - d * d)); g.fillRect(Math.round(x) - w, Math.round(y + d), w * 2, 1); } } };
+const LIVE = ['#6b74f0', '#545cd6', '#858dff'];
+
+// --- the building: six rooms by two, each 64 by 68, walls on a 4-dot grid ---
+const W = 6, H = 2, RW = 64, RH = 68, T = 4, NX = 16, NY = 17;
+let seed = 22; const rnd = (n) => (seed = (seed * 1103515245 + 12345) & 0x7fffffff, (seed >> 12) % n);
+const SHAPES = [[], [[3, 2], [3, 3], [3, 4], [3, 5]], [[2, 4], [3, 4], [4, 4], [5, 4]], [[3, 2], [3, 3], [3, 4], [4, 4], [5, 4]], [[5, 1], [5, 2], [5, 3]], [[1, 5], [2, 5], [3, 5], [3, 4]]];
+const lay = (bots) => (bots > 1 ? [1, 2] : [1, 2, 3]).flatMap((q) => SHAPES[1 + rnd(5)].map(([x, y]) => [q & 1 ? NX - 1 - x : x, q & 2 ? NY - 1 - y : y]));      // walls keep to the corners with no robot in them, and leave the middle clear
+const rooms = Array.from({ length: W * H }, (_, i) => ({ i, x: i % W, y: i / W | 0, warm: i === 4 || i === 6, bots: [[12, 13], [42, 44]].slice(0, 1 + rnd(2)), busy: 0, t: rnd(99) }));
+for (const r of rooms) r.inner = lay(r.bots.length);
+rooms[4].inner = rooms[6].inner = [];
+const gaps = [];                                          // where the lamp has been through a wall
+const me = { x: 1 * RW + 29, y: 1 * RH + 28, room: 7, to: 7, way: [0, 0] }, lamp = { x: 340, y: 20 };
+const mid = (i) => [(i % W) * RW + 29, (i / W | 0) * RH + 28];
+function step(n) {
+  const [tx, ty] = mid(me.to), dx = tx - me.x, dy = ty - me.y;
+  if (Math.abs(dx) + Math.abs(dy) < 1) {                  // pick the next room, and not straight back
+    const from = me.last; me.last = me.to; const r = rooms[me.to], ways = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [r.x + a, r.y + b]).filter(([a, b]) => a >= 0 && b >= 0 && a < W && b < H).map(([a, b]) => b * W + a);
+    const fresh = ways.filter((w) => w !== from); me.to = (fresh.length ? fresh : ways)[rnd((fresh.length ? fresh : ways).length)];
+  } else { me.x += Math.sign(dx) * Math.min(.5, Math.abs(dx)); me.y += Math.sign(dy) * Math.min(.5, Math.abs(dy)); }
+  const now = ((me.y + 5) / RH | 0) * W + ((me.x + 3) / RW | 0);
+  if (now !== me.room) { const old = rooms[me.room]; if (!old.warm) old.busy = 90; me.room = now; }
+  const lx = me.x - lamp.x, ly = me.y - lamp.y, d = Math.hypot(lx, ly) || 1;
+  if (d > 46) { lamp.x += lx / d * .3; lamp.y += ly / d * .3; }
+  gaps.push([lamp.x + 2, lamp.y + 3, n]); while (gaps.length && n - gaps[0][2] > 260) gaps.shift();
+  for (const r of rooms) if (r.busy && --r.busy === 45) r.inner = lay(r.bots.length);
+}
+function draw(g, n) {
+  for (const r of rooms) {
+    const X = r.x * RW, Y = r.y * RH;
+    g.fillStyle = r.warm ? '#7c3322' : '#2a0711'; g.fillRect(X, Y, RW, RH);
+    g.fillStyle = r.warm ? '#8e4128' : '#320916'; for (let j = 0; j < NY; j += 2) for (let i = (j >> 1) % 2 * 2; i < NX; i += 4) g.fillRect(X + i * T, Y + j * T, T, T);
+  }
+  glow(g, lamp.x + 2, lamp.y + 3, 26);
+  const open = (x, y) => gaps.some(([a, b], i) => i % 6 === 0 && Math.abs(a - x - 2) < 6 && Math.abs(b - y - 2) < 6);
+  for (const r of rooms) {
+    const X = r.x * RW, Y = r.y * RH, cells = [];
+    for (let i = 0; i < NX; i++) { if (i < 6 || i > 9 || r.y === 0) cells.push([i, 0]); if (i < 6 || i > 9 || r.y === H - 1) cells.push([i, NY - 1]); }
+    for (let j = 1; j < NY - 1; j++) { if (j < 6 || j > 10 || r.x === 0) cells.push([0, j]); if (j < 6 || j > 10 || r.x === W - 1) cells.push([NX - 1, j]); }
+    const slide = r.busy ? Math.round(Math.sin((1 - Math.abs(r.busy - 45) / 45) * Math.PI / 2) * 5) : 0;
+    for (const [i, j] of cells) if (!open(X + i * T, Y + j * T)) { g.fillStyle = r.warm ? '#e9b64e' : LIVE[0 + ((i * 7 + j * 5 + (n >> 4) + r.i) % 11 === 0 ? 2 : 1)]; g.fillRect(X + i * T, Y + j * T, T, T); }
+    if (!(r.busy && (r.busy >> 2) % 2)) for (const [i, j] of r.inner) { const x = X + i * T + (i < 8 ? -slide : slide), y = Y + j * T; if (!open(x, y)) { g.fillStyle = LIVE[(n >> 3) % 23 === (i + j) % 23 ? 2 : 1]; g.fillRect(x, y, T, T); } }
+    if (r.warm) { glow(g, X + 32, Y + 26, 30); put(g, TABLE, X + 10, Y + 14); put(g, CHAIR, X + 46, Y + 12); put(g, ROBOT, X + 12, Y + 46); }
+    else r.bots.forEach(([a, b], k) => { const s = r.busy ? Math.sin(r.busy / 5 + k * 2) * 5 : 0; put(g, ROBOT, X + a + s, Y + b + ((n + r.t + k * 20) >> 4) % 2); });
+  }
+  put(g, GUEST, me.x, me.y - ((n >> 3) % 2)); put(g, LAMP, lamp.x, lamp.y + Math.sin(n / 14) * 2);
+}
+const house = document.getElementById('house'), hg = house.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+let n = 0; for (; n < 700; n++) step(n);
+draw(hg, n);
+let last = 0, seen = true; new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(house);
+function roll(t) { if (!still.matches && seen && t - last > 30) { last = t; step(++n); draw(hg, n); } requestAnimationFrame(roll); }
+requestAnimationFrame(roll);
+
+// --- the still pictures ---
+{
+  const g = document.getElementById('warm').getContext('2d');
+  g.fillStyle = '#7c3322'; g.fillRect(0, 0, 96, 64); g.fillStyle = '#8e4128'; for (let j = 0; j < 16; j += 2) for (let i = (j >> 1) % 2 * 2; i < 24; i += 4) g.fillRect(i * 4, j * 4, 4, 4);
+  glow(g, 52, 30, 40); g.fillStyle = '#e9b64e'; g.fillRect(4, 4, 88, 4); g.fillRect(4, 4, 4, 18); g.fillRect(88, 4, 4, 56); g.fillRect(4, 56, 88, 4); g.fillRect(4, 42, 4, 18);
+  put(g, TRAY, 34, 27); put(g, CHAIR, 62, 30); put(g, LAMP, 78, 13);
+}
+for (const c of document.querySelectorAll('[data-pic]')) {
+  const g = c.getContext('2d'), p = c.dataset.pic; g.fillStyle = '#2a0711'; g.fillRect(0, 0, 28, 24);
+  if (p === 'robot') put(g, ROBOT, 9, 7);
+  if (p === 'lamp') { glow(g, 14, 12, 12); put(g, LAMP, 12, 9); }
+  if (p === 'wall') { g.fillStyle = LIVE[1]; g.fillRect(4, 10, 20, 4); g.fillRect(12, 4, 4, 16); g.fillStyle = LIVE[2]; g.fillRect(16, 10, 4, 4); g.fillRect(12, 4, 4, 4); }
+}
+}
+</script>
+</body>
+</html>

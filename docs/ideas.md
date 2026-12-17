@@ -10,6 +10,7 @@ Written 2026-12-17. **Everything here is a proposal unless it is listed under "W
 - The name is *Mind the Walls*.
 - The story joins three: robots who are hosts, a night watchman, and a shift nobody ended. His version is in [`input-merged-concept.md`](input-merged-concept.md).
 - You can leave, or sit down, take the shift, and let the robots stop.
+- Both readings of the walls are kept, something sealed in and something waiting, and the journey decides which ending you get.
 - The open world has its own recorded voices, so that nothing of the arcade game's is used.
 - The patch should have all three of the things suggested, if that is possible: rooms that stay put, a title and menu, and a second player who joins by picking up the other joystick.
 
@@ -58,10 +59,11 @@ He comes in by the door you used, he cannot be shot, and he goes through walls. 
 
 ## What it is, behind it all
 
-Michael's version has something sealed in the walls, and a living mind that keeps it asleep. That is a second secret next to the first. This is one way to have one:
+**One thing, told two ways.** Something is in the walls. Some of the staff say it was sealed in and must never wake. Others say it has been waiting for a guest. Both are right: the walls themselves are what is awake. They were made to look after a guest and cannot stop giving orders until there is somebody to look after. Alone for that long, it has become frightening.
 
-- **Nothing is sealed in.** The walls are what is awake. They were made to look after a guest and cannot stop giving orders until there is somebody to look after.
-- **The watchman was the last guest.** Somebody did come, once. He sat down, the staff stopped, and he could not bear it and got up. The shift began again. He can neither leave nor sit, so he walks everyone else out before they reach the chair. That is why he remembers, and why one room is already right: he is who taught them.
+The truth never changes with how you play. What you hear does, because you mostly meet the staff you earned. A second journey shows the other side.
+
+**The watchman was the last guest** (a proposal). Somebody did come, once. He sat down, the staff stopped, and he could not bear it and got up. The shift began again. He can neither leave nor sit, so he walks everyone else out before they reach the chair. That is why he remembers, and why one room is already right: he is who taught them.
 
 *Twenty-Seven Fields* warns against a lost person found hiding at the end, since two earlier games have one. The watchman is in plain sight from the first minute.
 
@@ -69,13 +71,21 @@ Michael's version has something sealed in the walls, and a living mind that keep
 
 Every good world here has one rule and a story that breaks it. Rooms are rebuilt behind you. One room never has been, though its staff are still in it. Nobody emptied it and nobody you know of helped it. It is warm, there is a table and a cup, and the robot there says: "You're the guest. We've been ready for a long time."
 
-## The choice
+## The endings
 
-- **Leave.** The watchman walks you out. The staff go on for ever.
-- **Sit down.** The walls have someone to look after. The staff stop, at last. You stay.
-- **A third, which has to be earned** (a proposal). If enough rooms have been put right, the staff no longer need a guest, because they have somewhere to sit themselves. Everyone can leave, the watchman too. The staff you shot are not there.
+Agreed with Michael on 2026-12-17: the journey decides which ending you can reach, and you still make the last choice yourself.
 
-*Twenty-Seven Fields* also ends by asking whether to stop the thing that keeps everybody going. The two need to stay apart. There, the price is everyone's safety. Here, the price is you, and the third ending asks how you treated people on the way.
+| How you played | What you find | The choice |
+| --- | --- | --- |
+| **Mostly emptied rooms** | The walls have nobody left to give orders to. It is awake, alone and frightening | Run with the watchman, or sit down to quiet it |
+| **Mostly helped rooms** | A host that never met its guest | Leave, and the staff go on for ever. Or sit down, and they can stop at last. You stay |
+| **Helped, and worked out who the watchman is** | The staff no longer need a guest. They have somewhere to sit themselves | Everyone walks out together, the watchman too. The staff you shot are not there |
+
+- **It must be felt coming.** The lobby shows it. It gets warmer and busier as you help, colder and quieter as you empty rooms. There is no score, no meter and no count.
+- **Three and no more.** Each has to be written, tested and worth reaching.
+- **It costs little.** The game already remembers which rooms were emptied and which were helped, so it only has to count them. Each ending is a few lines and a picture.
+
+*Twenty-Seven Fields* also ends by asking whether to stop the thing that keeps everybody going. The two need to stay apart. There, the price is everyone's safety. Here, the price is you, and the endings ask how you treated people on the way.
 
 **After sitting down**, the next game could start with you as the watchman, walking somebody else out. The patch lets a second player be the chaser, so the same idea would run through both halves.
 
@@ -143,8 +153,7 @@ At least two of these can be opened in either order. Nothing has to be shot to f
 
 ## Open questions
 
-1. One secret or two? (See "What it is, behind it all".)
-2. The third ending: in or out?
-3. What the place is: an hotel, a ship, a house, or never said.
-4. Can you shoot at all? A gun fits *Berzerk* and the arcade half. A guest with a gun is a strange guest, and that may be the point.
-5. The watchman's name.
+1. Was the watchman the last guest?
+2. What the place is: an hotel, a ship, a house, or never said.
+3. Can you shoot at all? A gun fits *Berzerk* and the arcade half. A guest with a gun is a strange guest, and that may be the point.
+4. The watchman's name.

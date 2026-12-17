@@ -49,10 +49,10 @@ Offered three stories on 2026-12-17 (the hosts, the night watchman, the last shi
 | A lobby in the middle | Kept |
 | Standing still makes a robot talk | Kept. It also brings the watchman, so listening has a price |
 | The right room, the cup, and the line | Kept |
-| Leave, or sit down and let them stop | Kept |
+| Leave, or sit down and let them stop | Kept, and grown into three endings that depend on the journey |
 | "Evil Otto" | Becomes our own watchman, with another name and another shape. That name belongs to *Berzerk* |
-| Something sealed in the walls | Questioned. A building made for a guest and a building made as a prison are two secrets. One is proposed: nothing is sealed in, and the walls themselves are what is awake |
-| The walls need a living mind to keep them asleep | Questioned, for the same reason. Proposed: they give orders until there is somebody to look after |
+| Something sealed in the walls | Questioned, then kept as one of two ways the staff tell it. What is awake is the walls themselves |
+| The walls need a living mind to keep them asleep | Kept in the same way. Sitting down quiets them, whichever story you were told |
 | "Bring a chair to Room 7" | Kept small. A few things to carry, each of which changes a room you can see. A long list would be a grind |
 | Fixing a wall by crossing a sub-maze | Changed: you lead the watchman through the wall |
 | Scrawled messages | Dropped. Many games have them, and these robots can talk |

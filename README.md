@@ -5,6 +5,8 @@ An idea for a pair of games for the **Atari 2600** that grow out of *Berzerk* (A
 - **The arcade half** is a patch for your own *Berzerk* ROM.
 - **The open-world half** is a game of our own, with its own name, pictures, sounds and story.
 
+**[The page](https://mind-the-walls.retroverse.studio/)** shows both, and **[the patcher](https://mind-the-walls.retroverse.studio/patcher.html)** adds our part to your own ROM, to play there or save.
+
 **Status, 2026-12-17:** the first day. The patch has one thing working, rooms that stay where they are. The open world is ideas only.
 
 ![On the original, going out and back gives another room. Patched, it gives the same one](docs/img/rooms-that-stay.png)
@@ -17,6 +19,7 @@ In the 2600 *Berzerk* every door leads to a room picked at random, and the one y
 | [`docs/input-merged-concept.md`](docs/input-merged-concept.md) | The concept Michael brought, and what was kept and questioned. **Gives away the story** |
 | [`docs/the-original.md`](docs/the-original.md) | What the 1982 cartridge does, who owns it, and what others have made from it |
 | [`patch/README.md`](patch/README.md) | The patch: how to build it, how it works, what has been checked, and what will not fit |
+| [`site/`](site/) | The web page and the patcher. `patch/page/` is what the patcher is built from |
 | [`JOURNAL.md`](JOURNAL.md) | What was asked, suggested, turned down and decided, session by session |
 | [`AI-USE.md`](AI-USE.md) | Which parts generative AI models made, and what Michael did |
 
@@ -36,4 +39,4 @@ I looked for an earlier version with rooms that stay put and did not find one. I
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who made *Berzerk*, took it apart and wrote down how it works are.
 
-The documents and code here were written by generative AI models under my direction. I brought the idea and I choose what the game is. [`AI-USE.md`](AI-USE.md) has the details.
+The documents, code and web pages here were written by generative AI models under my direction. I brought the idea and I choose what the game is. [`AI-USE.md`](AI-USE.md) has the details.

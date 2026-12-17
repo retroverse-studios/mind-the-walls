@@ -83,9 +83,35 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 
 **Decided by Michael.** Diagonal shots may come later as an option. The arcade voices stay out. The open world gets voices recorded for it, with a hint of that in the README.
 
+### 5. One ending or two?
+
+**Asked.** Michael did not choose between the thing sealed in the walls and the building waiting for a guest. "Is it possible to have two endings? So we keep both, and depending on the journey have different endings or something? Getting too hard? Or is this how an open world should be?"
+
+**Came back.** It is not too hard, since the game already remembers which rooms were emptied and which were helped. The truth stays the same, and the staff tell it two ways. Three endings: for a journey that mostly emptied rooms, for one that mostly helped, and for one that helped and worked out who the watchman is. The last choice is still the player's. The lobby shows which way it is going, and nothing counts it.
+
+**Decided by Michael.** Yes to that. It is in `docs/ideas.md`.
+
+### 6. A page of its own
+
+**Asked.** Whether there was a landing page and a patch page yet. Michael had already pointed mind-the-walls.retroverse.studio at GitHub, and wanted what *Twenty-Seven Fields* has. He will test the patch.
+
+**Came back.** Both pages. The patcher also has two things that were not asked for:
+
+- *Numbered buildings.* The map came from one table of shuffled numbers, so 9,999 tables cost no more than one. The page draws the map of the one you choose.
+- *Doors open or shut.* This was an open question. It is now the player's choice, and open unless they change it.
+
+**What went wrong.**
+
+- The first building chosen as the usual one had the same walls above and below the start. Another was picked, with four different rooms close by.
+- The script that plays for the moving picture died in the first room every time until it learned to shoot robots near it.
+- In the first drawing of the building, robots stood on top of walls, and the chairs were the colour of the carpet.
+
+**Open.** How the rooms feel to play. The title, the menu and the second player come after that.
+
 ## Commits, for the making-of
 
 | Commit | Parts | What |
 | --- | --- | --- |
 | `dbafcad` | 1 to 3 | The concept, the journal, the AI statement, and rooms that stay |
-| the next one | 4 | Credits for earlier versions, and voices of our own |
+| `64023ce` | 4 | Credits for earlier versions, and voices of our own |
+| the next one | 5 and 6 | Three endings, the web page and the patcher |

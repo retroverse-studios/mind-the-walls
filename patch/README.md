@@ -2,7 +2,7 @@
 
 Changes the 1982 Atari 2600 *Berzerk* so that rooms stay where they are. You supply your own ROM. This folder holds only our part: no ROM is in it, and the finished cartridge file is never put in git.
 
-**Status, 2026-12-17:** a first test build with one thing in it, the rooms. No title, no menu, no second player yet.
+**Status, 2026-12-17:** a first test build with one thing in it, the rooms. No title, no menu, no second player yet. The easiest way to try it is [the patcher page](https://mind-the-walls.retroverse.studio/patcher.html), which does the work in your browser.
 
 ![On the original, going out and back gives another room. Patched, it gives the same one](../docs/img/rooms-that-stay.png)
 
@@ -11,11 +11,11 @@ Changes the 1982 Atari 2600 *Berzerk* so that rooms stay where they are. You sup
 | | The original | Patched |
 | --- | --- | --- |
 | Go out and come back | Another room, picked at random | The same walls, and the robots start in the same places |
-| The door behind you | Shut. If you came in from the side, both sides are shut | Open |
+| The door behind you | Shut. If you came in from the side, both sides are shut | Open, or shut as it was: your choice |
 | Lose a life | Another room | You wake in the same room |
 | Robots you shot | | Back again when you return. See "What will not fit" |
 
-The map is 256 rooms across and 256 down, and is the same every time you play. Walk off one edge and you come back on the other.
+The map is 256 rooms across and 256 down, and is the same every time you play. There are 9,999 of them to choose from, each with a number, and the patcher page draws the one you choose. Walk off one edge and you come back on the other.
 
 ## Build and play
 
@@ -24,8 +24,11 @@ Put your own 4K ROM at `rom/berzerk.a26`. You need `dasm`, Python 3 and Stella, 
 ```
 make        build/rooms-8k.bin
 make run    play it in Stella
+make page   the patcher page, into ../site/patcher.html
 make test   the checks below
 ```
+
+`make -B BUILDING=1982` builds another map, and `make -B DOORS=shut` leaves the doors as they were.
 
 | In Stella | Key |
 | --- | --- |
@@ -52,6 +55,7 @@ In the 6502.ts emulator, with no window:
 - After losing a life you are in the same room.
 - **Two minutes of each of the twelve games**, with the stick and button pushed at random. The place on the map changed only when a room did. Every frame was 262 lines.
 - Stella reads the file as F8.
+- **The patcher page** makes the same file as `make`, byte for byte, for four sets of choices. It turns away files that are not the right ROM. The map it draws matched the cartridge in 25 of 25 rooms. No eight bytes in a row of the original are in our part, and the original is not in the page.
 
 ## Can it have all three?
 
@@ -71,7 +75,6 @@ The plan is for rooms, a title with a menu, and a second player, each a choice. 
 
 ## Not decided
 
-- Whether the doors stay open, stay shut, or are a choice on the page that makes the patch.
 - Whether the map has a way out to find. The original has no end.
 - What the title says. It will not be *Berzerk*, which is Atari's name.
 
