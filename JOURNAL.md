@@ -169,6 +169,8 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 
 **Came back.** It was not obvious, so the page, the 2600 site card and the nine-room README now say "inspired by". They do not say "extends", because the open world uses nothing from the 1982 game. *Berzerk* was not the first open world. The 9,999 is the number of buildings in our patch. The arcade game has 65,536 rooms, and a room keeps its walls when you go back. The landing page now says so, and credits Alan McNeil: the patch brings back something the arcade game had.
 
+**What went wrong.** The model first wrote that the patch has room layouts of its own. It uses the cartridge's four sets of walls, and only the map is ours. The page was wrong for a few minutes.
+
 ## Commits, for the making-of
 
 | Commit | Parts | What |
