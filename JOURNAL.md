@@ -154,3 +154,4 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 | `64023ce` | 4 | Credits for earlier versions, and voices of our own |
 | `acdf1cd` | 5 and 6 | Three endings, the web page and the patcher |
 | `3174b94` | 7 | The title screen and menu, and the other ideas |
+| `a8b303b` | 8 | The second player |
