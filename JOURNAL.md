@@ -114,4 +114,4 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 | --- | --- | --- |
 | `dbafcad` | 1 to 3 | The concept, the journal, the AI statement, and rooms that stay |
 | `64023ce` | 4 | Credits for earlier versions, and voices of our own |
-| the next one | 5 and 6 | Three endings, the web page and the patcher |
+| `acdf1cd` | 5 and 6 | Three endings, the web page and the patcher |
