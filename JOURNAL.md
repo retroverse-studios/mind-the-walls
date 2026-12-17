@@ -171,6 +171,12 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 
 **What went wrong.** The model first wrote that the patch has room layouts of its own. It uses the cartridge's four sets of walls, and only the map is ours. The page was wrong for a few minutes.
 
+### 11. Two names for two things
+
+**Asked.** The hack and the open world shared one name, and that was confusing. Michael's suggestion was to call the hack what its title screen says. He also told the story of where all this came from, in his words: "I wrote Dot and Dash, and the prototype became the arcade version, and I then thought, umm... are there any popular old 4K carts that could seed an open world game, so I chose *Combat* (came with almost every console) and *Berzerk* (cause it was actually an arcade game)."
+
+**Came back.** The hack is now **Robots: a Berzerk hack** everywhere it is listed, and the links go straight to its page. **Mind the Walls** means the open world and nothing else. The landing page used to show the two as halves of one thing. It now starts with the open world, shows frames from the test cartridge, and tells the story above under "Where it started", with the hack beside it.
+
 ## Commits, for the making-of
 
 | Commit | Parts | What |
@@ -181,3 +187,5 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 | `3174b94` | 7 | The title screen and menu, and the other ideas |
 | `a8b303b` | 8 | The second player |
 | `f3efce6` | 9 | The nine-room test |
+| `158c897`, `1ffb135`, `b0d81e6` | 10 | Saying what it is inspired by |
+| the next one | 11 | Two names for two things, and a landing page about the open world |

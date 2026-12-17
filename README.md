@@ -1,11 +1,15 @@
 # Mind the Walls
 
-An idea for a pair of games for the **Atari 2600** that grow out of *Berzerk* (Atari, 1982): a maze of rooms, robots that shoot, walls that kill, and something smiling that comes for you if you stay too long.
+An open-world game for the **Atari 2600**, inspired by *Berzerk* (Atari, 1982): a maze of rooms, robots that shoot, walls that kill, and something smiling that comes for you if you stay too long.
 
-- **The arcade half** is a patch for your own *Berzerk* ROM.
-- **The open-world half** is a game of our own, with its own name, pictures, sounds and story.
+*Dot & Dash* came first: its prototype became the arcade game, and an open world grew out of it. That raised the question of which popular old cartridges could seed an open world too. *Berzerk* was picked because it was a real arcade game before it was a cartridge.
 
-**[The page](https://mind-the-walls.retroverse.studio/)** shows both, and **[the patcher](https://mind-the-walls.retroverse.studio/patcher.html)** adds our part to your own ROM, to play there or save.
+There are two things here, and they are separate:
+
+- **Mind the Walls** is the open world, a game of our own, with its own pictures, sounds and story. It needs no ROM.
+- **Robots: a Berzerk hack** is where it started: a page that patches your own *Berzerk* ROM.
+
+**[The page](https://mind-the-walls.retroverse.studio/)** is about the open world, and **[the hack's page](https://mind-the-walls.retroverse.studio/patcher.html)** adds our part to your own ROM, to play there or save.
 
 **Status, 2026-12-17:** the first day. The patch has three things working: rooms that stay where they are, a title screen with a menu, and a second player who is the chaser. The open world has a first test cartridge, [nine rooms](nine-rooms/README.md) and no story, to find out if the idea is any fun.
 
