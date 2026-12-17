@@ -1,6 +1,6 @@
 # Nine rooms
 
-A small test cartridge for the open-world half, made before there is a spec, to answer questions that only playing can answer. Nine rooms, three by three. It is all our own work and uses nothing from *Berzerk*, so there is no ROM to bring.
+A small test cartridge for the open-world half, made before there is a spec, to answer questions that only playing can answer. Nine rooms, three by three. The idea is inspired by *Berzerk*. The code, pictures and sounds are our own, so there is no ROM to bring.
 
 ![The kitchen before and after it was rebuilt, the walls getting hot, the watchman breaking into the cupboard, a room that holds still, and the room that never moved](../docs/img/nine-rooms.png)
 
