@@ -1,7 +1,8 @@
 ; Mind the Walls: rooms that stay put, for the player's own Berzerk cartridge.
 ;
 ; This bank is ours. The player's 4K program sits in the other one, with a few
-; small changes that jump here. The title screen is in title.asm. Nothing in this file is Atari's.
+; small changes that jump here. The title screen is in title.asm and the second
+; player in chaser.asm. Nothing in this file is Atari's.
 ;
 ; The cartridge is 8K (F8): reading or writing $FFF8 brings this bank in, and
 ; $FFF9 brings theirs back. The switch happens between two instructions, so a
@@ -95,6 +96,16 @@ ToGame
     sta THEIRS          ; carries on at $F9B4, where RESET clears the memory
 
     include "title.inc"
+
+; small tables, up here because the program has none to spare
+LineCol .byte $0E,$98,$98,$98,$2A
+Copies .byte 0,0,1,3
+RunLo  .byte <Run0,<Run1,<Run2,<Run3
+RunHi  .byte >Run0,>Run1,>Run2,>Run3
+BotLo  .byte <Bot0,<Bot1
+BotHi  .byte >Bot0,>Bot1
+Bounce .byte 20,20,20,15,11,7,4,2,1,0,0,1,3,6,10,15          ; the chaser, below the top of its bounce
+
     IF * > $FFF8
     ERR
     ENDIF

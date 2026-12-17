@@ -1,10 +1,11 @@
 """Join the player's own 4K ROM and our 4K into an 8K (F8) cartridge.
 
-  python3 patch.py THEIR.a26 rooms.bin OUT.bin [shut] [notitle]
+  python3 patch.py THEIR.a26 rooms.bin OUT.bin [shut] [notitle] [alone]
 
-It changes seven places in the original, fifteen bytes in all, and stops if any
+It changes eight places in the original, eighteen bytes in all, and stops if any
 of them is not what it expects. With `shut`, the doors behind you close as they
 always did. With `notitle`, the game opens as it always did.
+With `alone`, the second joystick does nothing.
 """
 import sys
 rom = bytearray(open(sys.argv[1], 'rb').read()); ours = bytearray(open(sys.argv[2], 'rb').read())
@@ -21,6 +22,8 @@ if 'shut' not in sys.argv[4:]:
     change(0xF8D4, '20 86', b'\x00')                # leave the sides open
     change(0xF837, 'ff 85', b'\x07')                # the top
     change(0xF135, 'ff 85', b'\x07')                # the bottom
+if 'alone' not in sys.argv[4:]:
+    change(0xF44F, 'a5 88 29 30 f0', TO_OURS)       # where it asks if this game has a chaser
 if 'notitle' in sys.argv[4:]:
     ours[0xFFC:0x1000] = bytes([0xAC, 0xF9]*2)      # start at PowerOn, which goes straight to the original
 else:

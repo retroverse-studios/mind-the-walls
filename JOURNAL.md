@@ -128,6 +128,24 @@ No. Nine bytes of the original change, and the rest is a small program in a seco
 
 **Open.** Whether ROBOTS is the right word.
 
+### 8. The second player
+
+**Asked.** "Yes, start on the second player."
+
+**Came back.** Push the other joystick and you are the chaser. The plan had two limits, and both are gone or smaller. The wait for the chaser is about five seconds, not twelve. And it works in all twelve games, including the four that have no chaser.
+
+**Found by measuring.** The computer's chaser moves ten steps a second while there are robots. The walker does 26. A person given the computer's speed would have had little to do, so theirs is 22, and 30 once the robots are gone, which is what the computer gets then.
+
+**What went wrong.**
+
+- The first test held the walker still by writing the wrong pose, which was the first frame of dying. Two checks passed for the wrong reason. There is now one more, where nobody touches the joystick and the walker must come to no harm.
+- Shooting the second player cost them a third of a second. It now costs the full wait.
+- The program part of our bank ran out of room, and the small tables had to move.
+
+**Asked, while it was being made.** A coming-soon card for the open world on the 2600 site, the patcher page among its tools, and Mind the Walls in the list that retroverse.studio picks four games from.
+
+**Open.** Whether 22 steps a second is the right speed for a person. Whether the chaser should come sooner or later.
+
 ## Commits, for the making-of
 
 | Commit | Parts | What |

@@ -27,7 +27,7 @@ The tools: the [dasm](https://dasm-assembler.github.io/) assembler, the [Stella]
 
 I check the work by playing it. I play every game in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those next. The first test build of the patch is new today, and what I find when I play it will go in [`JOURNAL.md`](JOURNAL.md). I do not review the code line by line; the automated checks do that job.
 
-The automated checks walk round the map and back on both the original and the patched game, play two minutes of each of the twelve games with the stick pushed about at random, start every game from the title at ten different moments, and count the TV lines of every frame. They also check that the patcher page makes exactly the same file as the build does, and that it holds nothing of the original. [`patch/README.md`](patch/README.md) lists them.
+The automated checks walk round the map and back on both the original and the patched game, play two minutes of each of the twelve games with the stick pushed about at random, start every game from the title at ten different moments, put a second player on the other joystick in every game, and count the TV lines of every frame. They also check that the patcher page makes exactly the same file as the build does, and that it holds nothing of the original. [`patch/README.md`](patch/README.md) lists them.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/mind-the-walls/issues) or send a pull request.
 

@@ -11,10 +11,10 @@ must(rom && known, 'knows the ROM');
 must(Patcher.read(new Uint8Array([...file, ...file])).rom?.length === 4096, 'takes a doubled 8K file');
 must([new Uint8Array(4096), new Uint8Array(2048), new Uint8Array(8192), new Uint8Array([0x50, 0x4b, 3, 4])].every((f) => Patcher.read(f).error), 'refuses other files');
 const usual = fs.readFileSync('Makefile', 'utf8').match(/^BUILDING = (\d+)/m)[1];
-for (const [b, doors, word, look, how] of [[usual, 'open', 'ROBOTS', 'Sunset', 'blend'], [1, 'open', 'none', 'Sunset', 'blend'], [1982, 'shut', 'MAZE', 'Blue', 'solid'], [9999, 'open', 'WALLS', 'Green', 'blend'], [7, 'shut', 'none', 'Sunset', 'blend']]) {
-  execFileSync('make', ['-B', `BUILDING=${b}`, `DOORS=${doors}`, `WORD=${word}`, `LOOK=${look}`, `HOW=${how}`, 'all'], { stdio: 'ignore' });
+for (const [b, doors, word, look, how, second] of [[usual, 'open', 'ROBOTS', 'Sunset', 'blend', 'yes'], [1, 'open', 'none', 'Sunset', 'blend', 'yes'], [1982, 'shut', 'MAZE', 'Blue', 'solid', 'no'], [9999, 'open', 'WALLS', 'Green', 'blend', 'no'], [7, 'shut', 'none', 'Sunset', 'blend', 'no']]) {
+  execFileSync('make', ['-B', `BUILDING=${b}`, `DOORS=${doors}`, `WORD=${word}`, `LOOK=${look}`, `HOW=${how}`, `SECOND=${second}`, 'all'], { stdio: 'ignore' });
   const ramp = how === 'solid' ? Array(10).fill(part.looks[look].solid) : part.looks[look].blend;
-  must(Buffer.compare(Buffer.from(Patcher.build(rom, { building: +b, open: doors === 'open', title: word !== 'none', word, ramp }, part)), fs.readFileSync('build/rooms-8k.bin')) === 0, `building ${b}, doors ${doors}, title ${word} ${look} ${how}: the same as make`);
+  must(Buffer.compare(Buffer.from(Patcher.build(rom, { building: +b, open: doors === 'open', second: second === 'yes', title: word !== 'none', word, ramp }, part)), fs.readFileSync('build/rooms-8k.bin')) === 0, `building ${b}, doors ${doors}, title ${word} ${look} ${how}, second player ${second}: the same as make`);
 }
 execFileSync('make', ['-B', 'all'], { stdio: 'ignore' });
 // walk about in the real thing and compare every room with the map the page draws

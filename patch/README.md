@@ -2,7 +2,7 @@
 
 Changes the 1982 Atari 2600 *Berzerk* so that rooms stay where they are. You supply your own ROM. This folder holds only our part: no ROM is in it, and the finished cartridge file is never put in git.
 
-**Status, 2026-12-17:** a test build with two things in it, the rooms and a title screen with a menu. No second player yet. The easiest way to try it is [the patcher page](https://mind-the-walls.retroverse.studio/patcher.html), which does the work in your browser.
+**Status, 2026-12-17:** a test build with three things in it: the rooms, a title screen with a menu, and a second player. The easiest way to try it is [the patcher page](https://mind-the-walls.retroverse.studio/patcher.html), which does the work in your browser.
 
 ![On the original, going out and back gives another room. Patched, it gives the same one](../docs/img/rooms-that-stay.png)
 
@@ -15,6 +15,7 @@ Changes the 1982 Atari 2600 *Berzerk* so that rooms stay where they are. You sup
 | Lose a life | Another room | You wake in the same room |
 | Switch on | Straight into game 1 | A title screen, with the twelve games in words. Or as it was: your choice |
 | SELECT | The next game, by number | Back to the title. On the title, the next game |
+| The other joystick | Does nothing | Push it and you are the chaser. Or nothing, as it was: your choice |
 | Robots you shot | | Back again when you return. See "What will not fit" |
 
 The map is 256 rooms across and 256 down, and is the same every time you play. There are 9,999 of them to choose from, each with a number, and the patcher page draws the one you choose. Walk off one edge and you come back on the other.
@@ -30,12 +31,13 @@ make page   the patcher page, into ../site/patcher.html
 make test   the checks below
 ```
 
-`make -B BUILDING=1982` builds another map, and `make -B DOORS=shut` leaves the doors as they were. `WORD=WALLS LOOK=Blue HOW=solid` changes the title, and `WORD=none` leaves it out. The colours are in `tools/looks.json`.
+`make -B BUILDING=1982` builds another map, and `make -B DOORS=shut` leaves the doors as they were. `WORD=WALLS LOOK=Blue HOW=solid` changes the title, and `WORD=none` leaves it out. `SECOND=no` turns the second player off. The colours are in `tools/looks.json`.
 
 | In Stella | Key |
 | --- | --- |
 | Move and fire | Arrow keys and Space |
 | Choose a game on the title | Left and right, then Space |
+| The second player | Y up, G left, H down, J right |
 | Start (RESET) | F2 (Fn+F2 on a Mac laptop) |
 | Back to the title (SELECT) | F1 (Fn+F1 on a Mac laptop) |
 
@@ -43,12 +45,24 @@ On the title, a weak chaser is one you can shoot, and it comes back. Nothing sto
 
 ## How it works
 
-- **Fifteen bytes of the original change**, in seven places. The rest of its 4K is as it was.
-- **Our part is a second 4K bank**, so the cartridge is 8K, the plainest kind (F8). About 400 bytes of it are free in one place or another.
+- **Eighteen bytes of the original change**, in eight places. The rest of its 4K is as it was.
+- **Our part is a second 4K bank**, so the cartridge is 8K, the plainest kind (F8). The program part of it is full. About 120 bytes are free after the pictures.
 - **Where a room was picked at random**, the program now steps into our bank, works out the room from its place on the map, and steps back.
 - **The place on the map** is two bytes, one across and one down. The console has 128 bytes of memory and the original uses nearly all of them, but no instruction in it touches these two.
 - **The doors** are one byte each.
 - **The title** takes over at switch-on, and whenever SELECT is pressed in a game. To start, it sets the game's number and jumps to the place where the original's own RESET clears its memory. The word, the runner, the robots and the letters are ours ([`src/title.asm`](src/title.asm), [`tools/title.py`](tools/title.py)).
+
+## The second player
+
+Push the other joystick, in any game, and the chaser is yours ([`src/chaser.asm`](src/chaser.asm)).
+
+- **It comes in three to six seconds**, at the door the walker used, and not twelve as in the original. In the next room it comes back without another push.
+- **It goes through walls.** While there are robots it is a little slower than the walker, and when they are gone it is a little faster. The computer's own chaser is far slower until the robots are gone.
+- **Let go for five seconds** and the computer takes over. In games 1, 4, 7 and 12, which have no chaser of their own, it leaves.
+- **Where the chaser can be shot**, so can you. You are out for four to six seconds.
+- **With seven robots in the room it cannot come** until one is shot, because the original keeps the chaser and the last robot in the same memory. That was 30 rooms in 150 on one walk.
+
+It takes three bytes of the original, at the place where it asks if the game has a chaser. No new memory was needed. The original counts to 3 in one byte before the chaser comes and then leaves it alone, so from 4 up that byte counts how long since the second player let go.
 
 ## What has been checked
 
@@ -60,17 +74,18 @@ In the 6502.ts emulator, with no window:
 - **Two minutes of each of the twelve games**, with the stick and button pushed at random. The place on the map changed only when a room did. Every frame was 262 lines.
 - Stella reads the file as F8.
 - **The title** kept to 262 lines for 3,000 frames. Each of the twelve games was started from it at ten different moments, and the right game began every time. SELECT came back to the title at the same game, every time. Going in or out, one frame may be a single line out.
+- **The second player.** With nobody on the other joystick, all twelve games match the build without it, picture for picture, for 40 seconds each. With somebody there: one push brings the chaser in every game, it reaches all four edges and stops, it can catch the walker and be shot, and the computer takes it back. With both joysticks pushed at random for a minute and a half of each game, every frame was 262 lines.
 - **The patcher page** makes the same file as `make`, byte for byte, for five sets of choices. It turns away files that are not the right ROM. The map it draws matched the cartridge in 25 of 25 rooms. No eight bytes in a row of the original are in our part, and the original is not in the page.
 
 ## Can it have all three?
 
-The plan is for rooms, a title with a menu, and a second player, each a choice. The first two are done. The rest is from reading the program.
+The plan is for rooms, a title with a menu, and a second player, each a choice. All three are done. The rest is from reading the program.
 
 | Part | Looks possible? | Why |
 | --- | --- | --- |
 | **Rooms that stay** | Done, as a test | |
 | **Title and menu** | Done, as a test | *Berzerk*'s twelve games are three choices: do robots shoot, is the chaser away, shootable or unstoppable, and how often you earn a life. The menu says them in words |
-| **Second player as the chaser** | Yes, with two limits | The chaser is moved by a few bytes, which the other joystick could change instead. Touch that joystick and it is yours, as in the *Combat* patch. The limits: he only arrives after some seconds in a room, so the second player waits, and games 1, 4, 7 and 12 have no chaser |
+| **Second player as the chaser** | Done, as a test | See above |
 | **Diagonal shots** | Not looked at closely | The original holds unused values for them, and others have made it work. It would be our own code, off unless chosen |
 | **A map** | Partly | It could show the rooms around you, since they can be worked out. It could not show where you have been |
 

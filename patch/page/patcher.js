@@ -14,6 +14,7 @@
     [0xf8d4, [0x20, 0x86], [0x00], 'open'],
     [0xf837, [0xff, 0x85], [0x07], 'open'],
     [0xf135, [0xff, 0x85], [0x07], 'open'],
+    [0xf44f, [0xa5, 0x88, 0x29, 0x30, 0xf0], OURS, 'second'],
     [0xf000, [0x4c, 0xac, 0xf9], OURS, 'title'],
     [0xf209, [0x85, 0x19, 0x85], OURS, 'title'],
   ];
@@ -64,7 +65,7 @@
     return out;
   }
 
-  // want: { building, open, title, word, ramp }. The ramp is ten colours, from the bottom of the word up
+  // want: { building, open, second, title, word, ramp }. The ramp is ten colours, from the bottom of the word up
   function build(rom, want, part) {
     const ours = bytes(part.code), theirs = rom.slice();
     ours.set(mix(want.building), part.sym.Mix - 0xf000);

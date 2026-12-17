@@ -79,7 +79,7 @@ Fresh
 F_Clear sta $00,x
     inx
     bne F_Clear
-    beq Title           ; game 0, which is game 1
+    jmp Title           ; game 0, which is game 1
 
 ; SELECT in the game brings us here. The original is below its picture, with
 ; its timer running.
@@ -106,6 +106,186 @@ G_Tia sta $00,x         ; (not VSYNC or VBLANK)
     sta VBLANK
 G_Wait lda INTIM
     bne G_Wait
+    jmp Title
+
+Wall
+    lda #$FF
+    sta WSYNC
+    sta PF0
+    sta PF1
+    sta PF2
+    dex
+Skip
+    sta WSYNC
+    dex
+    bne Skip
+    rts
+
+; --- put sprite X at dot A ---
+Place
+    sec
+    sta WSYNC
+P_Step sbc #15
+    bcs P_Step
+    eor #7
+    asl
+    asl
+    asl
+    asl
+    sta HMP0,x
+    sta RESP0,x
+    rts
+
+; --- the joystick and the switches ---
+Controls
+    lda SWCHB           ; RESET starts at once
+    lsr
+    bcs C_NoRes
+C_Go
+    lda #1
+    sta GO
+    rts
+C_NoRes
+    lsr                 ; SELECT, in the carry
+    lda SWCHA
+    and #$F0
+    bcc C_Sel
+    ora #$01            ; bit 0: SELECT is up
+C_Sel
+    bit INPT4
+    bpl C_Down
+    ora #$02            ; bit 1: the button is up
+C_Down
+    ldx PREV
+    stx TMP
+    sta PREV
+    tay
+    and #$02
+    beq C_Stick
+    txa                 ; the button is up. Was it down, and pressed since we got here?
+    and #$02
+    bne C_Up
+    lda ARMED
+    bne C_Go
+C_Up
+    lda #1
+    sta ARMED
+C_Stick
+    txa                 ; the first time: only look
+    beq C_Out
+    cpy TMP
+    beq C_Same
+    lda #0
+    sta HELD
+    beq C_Act
+C_Same
+    inc HELD
+    lda HELD
+    cmp #26
+    bcc C_Out
+    lda #19
+    sta HELD
+C_Act
+    tya
+    lsr
+    bcc C_Next          ; SELECT
+    tya
+    bpl C_Next          ; right
+    asl
+    bpl C_Back          ; left
+C_Out
+    rts
+C_Next
+    ldx GAME
+    inx
+    cpx #12
+    bcc C_Set
+    ldx #0
+    beq C_Set
+C_Back
+    ldx GAME
+    dex
+    bpl C_Set
+    ldx #11
+C_Set
+    stx GAME
+    lda #12
+    sta AUDF0
+    lda #4
+    sta AUDC0
+    sta BEEP
+    rts
+
+Sound
+    lda BEEP
+    beq B_Off
+    dec BEEP
+B_Off
+    sta AUDV0
+    rts
+
+; --- which words and colours ---
+Words
+    ldy GAME
+    tya                 ; the first twelve words are the games' numbers
+    ldx #0
+    jsr Word
+    lda ShootWord,y
+    jsr Word
+    lda ChaserWord,y
+    jsr Word
+    lda LifeWord,y
+    jsr Word
+    lda #HINT
+    jsr Word
+    ldx #4
+W_Col lda LineCol,x
+    sta COLS,x
+    dex
+    bpl W_Col
+    lda TICK            ; FIRE STARTS comes and goes
+    and #$20
+    bne W_On
+    sta COLS+4
+W_On
+    lda TICK            ; the walls are live: a flicker now and then
+    lsr
+    eor TICK
+    and #$1D
+    cmp #$11
+    lda #$86
+    bcs W_Live
+    lda #$84
+W_Live
+    sta LIVE
+    rts
+
+Word                    ; keeps Y
+    sty TMP
+    tay
+    lda WordLo,y
+    sta ROWS,x
+    inx
+    lda WordHi,y
+    sta ROWS,x
+    inx
+    ldy TMP
+    rts
+
+
+; A along the corridor, to A across the screen
+Across
+    ldy BACKW
+    beq A_Out
+    eor #$FF
+    sec
+    adc #FAR
+A_Out
+    rts
+
+
+; the chaser's part has to sit at certain addresses, so it goes here in the middle
+    include "chaser.asm"
 
 Title
     ldx #$FF
@@ -336,172 +516,6 @@ S_Low
     ldx #$85
     jmp ToGame
 
-Wall
-    lda #$FF
-    sta WSYNC
-    sta PF0
-    sta PF1
-    sta PF2
-    dex
-Skip
-    sta WSYNC
-    dex
-    bne Skip
-    rts
-
-; --- put sprite X at dot A ---
-Place
-    sec
-    sta WSYNC
-P_Step sbc #15
-    bcs P_Step
-    eor #7
-    asl
-    asl
-    asl
-    asl
-    sta HMP0,x
-    sta RESP0,x
-    rts
-
-; --- the joystick and the switches ---
-Controls
-    lda SWCHB           ; RESET starts at once
-    lsr
-    bcs C_NoRes
-C_Go
-    lda #1
-    sta GO
-    rts
-C_NoRes
-    lsr                 ; SELECT, in the carry
-    lda SWCHA
-    and #$F0
-    bcc C_Sel
-    ora #$01            ; bit 0: SELECT is up
-C_Sel
-    bit INPT4
-    bpl C_Down
-    ora #$02            ; bit 1: the button is up
-C_Down
-    ldx PREV
-    stx TMP
-    sta PREV
-    tay
-    and #$02
-    beq C_Stick
-    txa                 ; the button is up. Was it down, and pressed since we got here?
-    and #$02
-    bne C_Up
-    lda ARMED
-    bne C_Go
-C_Up
-    lda #1
-    sta ARMED
-C_Stick
-    txa                 ; the first time: only look
-    beq C_Out
-    cpy TMP
-    beq C_Same
-    lda #0
-    sta HELD
-    beq C_Act
-C_Same
-    inc HELD
-    lda HELD
-    cmp #26
-    bcc C_Out
-    lda #19
-    sta HELD
-C_Act
-    tya
-    lsr
-    bcc C_Next          ; SELECT
-    tya
-    bpl C_Next          ; right
-    asl
-    bpl C_Back          ; left
-C_Out
-    rts
-C_Next
-    ldx GAME
-    inx
-    cpx #12
-    bcc C_Set
-    ldx #0
-    beq C_Set
-C_Back
-    ldx GAME
-    dex
-    bpl C_Set
-    ldx #11
-C_Set
-    stx GAME
-    lda #12
-    sta AUDF0
-    lda #4
-    sta AUDC0
-    sta BEEP
-    rts
-
-Sound
-    lda BEEP
-    beq B_Off
-    dec BEEP
-B_Off
-    sta AUDV0
-    rts
-
-; --- which words and colours ---
-Words
-    ldy GAME
-    tya                 ; the first twelve words are the games' numbers
-    ldx #0
-    jsr Word
-    lda ShootWord,y
-    jsr Word
-    lda ChaserWord,y
-    jsr Word
-    lda LifeWord,y
-    jsr Word
-    lda #HINT
-    jsr Word
-    ldx #4
-W_Col lda LineCol,x
-    sta COLS,x
-    dex
-    bpl W_Col
-    lda TICK            ; FIRE STARTS comes and goes
-    and #$20
-    bne W_On
-    sta COLS+4
-W_On
-    lda TICK            ; the walls are live: a flicker now and then
-    lsr
-    eor TICK
-    and #$1D
-    cmp #$11
-    lda #$86
-    bcs W_Live
-    lda #$84
-W_Live
-    sta LIVE
-    rts
-
-Word                    ; keeps Y
-    sty TMP
-    tay
-    lda WordLo,y
-    sta ROWS,x
-    inx
-    lda WordHi,y
-    sta ROWS,x
-    inx
-    ldy TMP
-    rts
-
-LineCol .byte $0E,$98,$98,$98,$2A
-
 ; --- the chase. Everyone's place is how far along the corridor they are ---
 Chase
     inc ROAD
@@ -681,26 +695,7 @@ H_Some
     sta NUSIZ0
     rts
 
-; A along the corridor, to A across the screen
-Across
-    ldy BACKW
-    beq A_Out
-    eor #$FF
-    sec
-    adc #FAR
-A_Out
-    rts
-
-Copies .byte 0,0,1,3
-RunLo  .byte <Run0,<Run1,<Run2,<Run3
-RunHi  .byte >Run0,>Run1,>Run2,>Run3
-BotLo  .byte <Bot0,<Bot1
-BotHi  .byte >Bot0,>Bot1
-
 ; --- one line of letters, ten TV lines ---
-    IF (* & $FF) > $A0
-    align 256
-    ENDIF
 Letters
 L_Row
     REPEAT 2
