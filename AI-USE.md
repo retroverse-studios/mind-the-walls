@@ -17,6 +17,10 @@ The sounds are a click in the title's menu, and the hum, steps and notes in the 
 
 I had the idea of treating *Berzerk* as I had treated *Combat*: the real cartridge, patched, as the arcade game, and an open world of our own beside it. I chose the name from a list. Offered three stories, I asked for all three in one and brought a version of how they fit together, which is in [`docs/input-merged-concept.md`](docs/input-merged-concept.md). I asked for the patch to have rooms, a menu and a second player, each as a choice. I asked whether the story could have two endings instead of one, and agreed the plan for three that came of it. I asked for the web page and the patcher, and for a title screen with a runner and robots chasing each other, in a gradient or one colour. [`JOURNAL.md`](JOURNAL.md) records it as it happened.
 
+## The song
+
+*Every Room I Leave*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the landing page, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 *Berzerk* itself: the arcade game by Alan McNeil at Stern Electronics, and the Atari 2600 game by Dan Hitchens. The commented disassembly by Dennis Debro. No code, art or text from any of them is in this repo. The patch names places in *Berzerk*'s memory that the disassembly describes, and checks for a few of the original's bytes before it changes them.
